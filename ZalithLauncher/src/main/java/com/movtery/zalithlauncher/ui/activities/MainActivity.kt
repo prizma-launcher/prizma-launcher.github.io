@@ -214,6 +214,8 @@ class MainActivity : BaseAppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        //Prizma: 首次启动时安装内置 3D 背景视频
+        seedPrizmaBackground()
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)
 
@@ -232,7 +234,7 @@ class MainActivity : BaseAppCompatActivity() {
         //检查更新
         if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
             lifecycleScope.launch {
-                launcherUpgradeViewModel.checkOnAppStart()
+                //Prizma: 不检查官方版本更新
             }
         }
 
@@ -551,6 +553,22 @@ class MainActivity : BaseAppCompatActivity() {
                 )
             }
         }
+    }
+
+    /** 只安装一次：用户之后删除或替换背景时不会被覆盖 */
+    private fun seedPrizmaBackground() {
+        val target = PathManager.FILE_LAUNCHER_BACKGROUND
+        val marker = File(filesDir, "prizma_background_seeded")
+        if (marker.exists()) return
+        runCatching {
+            if (!target.exists()) {
+                target.parentFile?.mkdirs()
+                assets.open("prizma_background.mp4").use { input ->
+                    target.outputStream().use { input.copyTo(it) }
+                }
+            }
+            marker.createNewFile()
+        }.onFailure { target.delete() }
     }
 
     override fun onNewIntent(intent: Intent) {

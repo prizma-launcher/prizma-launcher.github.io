@@ -347,12 +347,18 @@ private fun <E: TitledNavKey> TopBar(
                 if (parent == null) {
                     if (festivals.isEmpty()) {
                         Text(
-                            text = BuildKeys.LAUNCHER_IDENTIFIER,
+                            text = BuildKeys.LAUNCHER_IDENTIFIER + " · " + stringResource(R.string.prizma_unofficial),
                             style = style,
                             softWrap = softWarp,
                             maxLines = maxLines
                         )
-                    } else {
+                    } else Row {
+                        Text(
+                            text = stringResource(R.string.prizma_unofficial),
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(end = 8.dp),
+                            maxLines = 1
+                        )
                         FestivalTitleText(
                             festivals = festivals,
                             style = style,
