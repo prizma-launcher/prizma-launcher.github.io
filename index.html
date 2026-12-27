@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Prizma: лаунчер и скины</title>
+<meta name="claude:search" content="Сайт лаунчера Prizma с магазином скинов для Minecraft. Описание лаунчера, 3D-примерка скинов и покупка за демо-монеты. Стиль жидкого стекла на 3D-фоне из кубических островов.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:15px/1.5 -apple-system,Inter,Roboto,sans-serif;color:#fff;background:#0b0d22;overflow-x:hidden}
+button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid #ffd166}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.glass{background:linear-gradient(135deg,#ffffff2e,#ffffff0d 45%,#ffffff1a);backdrop-filter:blur(18px) saturate(190%);-webkit-backdrop-filter:blur(18px) saturate(190%);border-radius:26px;box-shadow:inset 1px 1px 1px #ffffff8c,inset -1px -1px 1px #ffffff38,0 10px 32px #05051e52}
+.btn{display:inline-block;border-radius:99px;padding:11px 20px;transition:transform .3s cubic-bezier(.3,2,.4,1)}
+.btn:active{transform:scale(.93)}
+.gold{background:linear-gradient(180deg,#ffe29a,#ffc247);color:#2a1c00;font-weight:700}
+summary{cursor:pointer;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<style>
+.wrap{max-width:980px;margin:auto;padding:12px 16px 40px}
+nav{position:sticky;top:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 20px;border-radius:99px}
+nav b{letter-spacing:.3em}nav .btn{padding:8px 13px;font-size:13px}
+section{padding-top:56px;scroll-margin-top:30px}
+h1{font-size:clamp(34px,8vw,64px);line-height:1.1;text-shadow:0 4px 24px #0009;margin-bottom:14px}
+h2{font-size:28px;margin-bottom:12px;text-shadow:0 2px 14px #0009}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.card{padding:18px}.card p{opacity:.85;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+small{opacity:.75}
+</style>
+<div class="wrap">
+<nav class="glass"><b>PRIZMA</b><div><a class="btn" href="#about">Лаунчер</a><a class="btn" href="#install">Скачать</a><a class="btn" href="#shop">Скины</a></div></nav>
+<section><div class="glass card" style="max-width:560px;padding:26px"><h1>Minecraft в кармане, в стекле</h1>
+<p style="margin-bottom:18px">Prizma Launcher для Android: жидкое стекло, размытие и живой 3D-фон.</p>
+<div class="row"><a class="btn gold" href="#install">⬇ Скачать для Android</a><a class="btn glass" href="#shop">Выбрать скин</a></div></div></section>
+<section id="about"><h2>Что внутри</h2><div class="grid">
+<div class="glass card"><b>Жидкое стекло</b><p>Размытые панели с бликами по краям.</p></div>
+<div class="glass card"><b>3D-фон</b><p>Парящие кубические острова.</p></div>
+<div class="glass card"><b>Java Edition</b><p>Установка версий и модов на телефоне.</p></div>
+<div class="glass card"><b>Открытый код</b><p>GPL-3.0, на базе Zalith Launcher 2.</p></div></div></section>
+<section id="install"><h2>Как установить</h2><div class="grid">
+<div class="glass card"><b>1. Скачайте</b><p>Откройте сборку на GitHub и возьмите prizma-arm64. Нужен вход в GitHub.</p></div>
+<div class="glass card"><b>2. Распакуйте</b><p>Внутри ZIP-архива лежит APK.</p></div>
+<div class="glass card"><b>3. Установите</b><p>Откройте APK и разрешите установку.</p></div></div>
+<p style="margin-top:14px"><a class="btn gold" href="https://github.com/nmraianasasnyt-bot/ZalithLauncher2/actions">Открыть сборки</a></p></section>
+<section><h2>Вопросы</h2>
+<details class="glass card" style="margin-bottom:10px"><summary>Это официальный Minecraft?</summary><p>Нет. Это неофициальный лаунчер для Java Edition.</p></details>
+<details class="glass card" style="margin-bottom:10px"><summary>На каких телефонах работает?</summary><p>Android 8 и новее, сборка для 64-битных (arm64) устройств.</p></details>
+<details class="glass card"><summary>Что делать, если тормозит?</summary><p>В настройках лаунчера уменьшите размытие фона до 0.</p></details></section>
+<style>
+.stage{height:300px;display:grid;place-items:center;perspective:700px;touch-action:pan-y;cursor:grab}
+#model{position:relative;width:0;height:0;transform-style:preserve-3d}
+#model div,#model canvas{position:absolute;transform-style:preserve-3d;image-rendering:pixelated;backface-visibility:hidden}
+.skin{padding:12px;text-align:center;border-radius:22px}.skin.sel{box-shadow:0 0 0 2px #ffd166,inset 1px 1px 1px #fff8}
+.skin canvas{width:64px;height:128px;image-rendering:pixelated;display:block;margin:0 auto 6px}
+#png{width:128px;height:128px;image-rendering:pixelated;background:#0005;border-radius:14px}
+</style>
+<section id="shop"><div class="row" style="justify-content:space-between"><h2>Магазин скинов</h2><span class="glass btn">🪙 <b id="coins"></b> демо-монет</span></div>
+<div class="glass card" style="margin-bottom:12px"><div class="stage" id="stage" aria-label="3D-примерка, крутите пальцем"><div id="model"></div></div>
+<div class="row" style="justify-content:center"><b id="sname"></b><button class="btn gold" id="buy"></button></div>
+<div id="get" hidden style="text-align:center;margin-top:14px"><img id="png" alt="Файл скина"><p><small>Зажмите картинку пальцем и выберите «Сохранить». Затем добавьте её в лаунчере в разделе аккаунта.</small></p></div>
+<p style="text-align:center"><small id="msg" role="status">Крутите персонажа пальцем</small></p></div>
+<div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div></section>
+<p style="margin-top:40px;text-align:center"><small>Неофициальный проект, не связан с Mojang и Microsoft. Монеты ненастоящие, оплаты на сайте нет.</small></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);const S={t:0,coins:500,own:[],sel:0};
+try{Object.assign(S,JSON.parse(localStorage.prizmaShop||'{}'))}catch(e){}
+const save=()=>{try{localStorage.prizmaShop=JSON.stringify(S)}catch(e){}};
+/* 3D-фон на WebGL */
+const c=$('bg'),gl=c.getContext('webgl',{antialias:true});
+const sky=['linear-gradient(#181c52,#8a5a9e 55%,#ff9a76)','linear-gradient(#2f6fd6,#72b7f5 55%,#d8f2ff)','radial-gradient(2px 2px at 20% 15%,#fff,transparent),radial-gradient(1px 1px at 70% 25%,#fff,transparent),radial-gradient(1px 1px at 45% 8%,#fff,transparent),linear-gradient(#02030f,#101845 60%,#33428a)'];
+const tint=[[1.08,.92,.92],[1.05,1.05,1.05],[.5,.56,.9]];
+let draw=()=>{c.style.background=sky[S.t]};
+if(gl){
+const prog=gl.createProgram();
+[[gl.VERTEX_SHADER,`attribute vec3 p,k;uniform vec3 o;uniform float a,b,asp,dist,sx;varying vec3 col;varying float z;
+void main(){vec3 v=p+o;float C=cos(a),S=sin(a);v.xz=mat2(C,S,-S,C)*v.xz;v.y-=1.;float D=cos(b),T=sin(b);v.yz=mat2(D,T,-T,D)*v.yz;
+float w=dist-v.z;col=k;z=w;gl_Position=vec4(v.x*2.2/asp+sx*w,v.y*2.2,(w-20.)*w/80.,w);}`],
+[gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 t;varying vec3 col;varying float z;
+void main(){gl_FragColor=vec4(col*t,1.)*clamp((75.-z)/35.,.35,1.);}`]].forEach(([type,src])=>{const h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);gl.attachShader(prog,h)});
+gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+const U={};['o','a','b','asp','dist','sx','t'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+const P=gl.getAttribLocation(prog,'p'),K=gl.getAttribLocation(prog,'k');
+/* грани куба: 4 угла и яркость */
+const faces=[[[0,1,0,1,1,0,1,1,1,0,1,1],1],[[0,0,1,1,0,1,1,1,1,0,1,1],.82],[[1,0,0,0,0,0,0,1,0,1,1,0],.6],[[1,0,1,1,0,0,1,1,0,1,1,1],.68],[[0,0,0,0,0,1,0,1,1,0,1,0],.74],[[0,0,0,1,0,0,1,0,1,0,0,1],.45]];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function box(d,x,y,z,w,h,l,hex,noise=.12){const n=parseInt(hex,16),m=1-noise/2+rnd()*noise;
+ for(const [q,light] of faces)for(const i of[0,1,2,0,2,3])d.push(x+q[i*3]*w,y+q[i*3+1]*h,z+q[i*3+2]*l,(n>>16)/255*light*m,(n>>8&255)/255*light*m,(n&255)/255*light*m)}
+function island(d,r){for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++){const q=Math.hypot(x,z)/r;if(q>1.08)continue;
+ box(d,x,-1,z,1,1,1,'62b84c',.2);const deep=Math.max(1,(1-q*q)*r*1.1+rnd()*2|0);
+ for(let y=1;y<=deep;y++)box(d,x,-1-y,z,1,1,1,y<3?'8c5d3c':'625a70',.22)}}
+function tree(d,x,z){box(d,x+.2,0,z+.2,.6,2.4,.6,'6b4429');box(d,x-1,2,z-1,3,1,3,'2f8f49');box(d,x-1,3,z-1,3,.8,3,'3aa255');box(d,x,3.8,z,1,1,1,'4ab862')}
+const meshes=[];
+function mesh(pos,phase,build,cloud){const d=[];build(d);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);meshes.push({buf,n:d.length/6,pos,phase,cloud})}
+mesh([0,0,0],0,d=>{island(d,7);tree(d,-5,-2);tree(d,-4,3);tree(d,5,2);
+ box(d,-2,0,-3,4,2.6,3,'c99260');for(let i=0;i<3;i++)box(d,-2.5+i*.6,2.6+i*.6,-3.5+i*.3,5-i*1.2,.6,4-i*.6,'c4453c');
+ box(d,-.4,0,-.05,.8,1.6,.1,'2a1c20');box(d,-1.6,.9,-.05,.7,.7,.1,'ffe08a',0);box(d,.9,.9,-.05,.7,.7,.1,'ffe08a',0);
+ box(d,2.4,0,1,.6,3.8,.7,'241242');box(d,4.8,0,1,.6,3.8,.7,'241242');box(d,2.4,3.8,1,3,.6,.7,'241242');box(d,3,0,1.25,1.8,3.8,.2,'b35cff',0);
+ for(let i=0;i<30;i++){const x=rnd()*10-5,z=rnd()*5+.8;box(d,x,0,z,.2,.35,.2,['ffd84a','ff6478','ffffff'][i%3])}});
+mesh([-14,4,-7],2,d=>{island(d,3);tree(d,-1,0)});
+mesh([13,-3,-8],4,d=>{island(d,3);tree(d,0,-1)});
+mesh([9,7,-16],1,d=>{island(d,2)});
+mesh([-9,-5,7],3,d=>{island(d,1)});
+for(let i=0;i<7;i++)mesh([i*9-30,7+rnd()*6,-14-rnd()*10],i,d=>{box(d,0,0,0,5,1,2.5,'ffffff',0);box(d,1,1,.4,2.6,.8,1.8,'f4f6ff',0)},1);
+let px=0,py=0,cx=0,cy=0;
+addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+draw=(time=0)=>{c.style.background=sky[S.t];const r=Math.min(devicePixelRatio,1.5),W=innerWidth*r|0,H=innerHeight*r|0;
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}gl.viewport(0,0,W,H);
+ cx+=(px-cx)*.08;cy+=(py-cy)*.08;const t=time/1000,asp=W/H;
+ gl.uniform1f(U.asp,asp);gl.uniform1f(U.a,Math.sin(t*.12)*.55+.35+cx*.7);gl.uniform1f(U.b,.38+cy*.25);
+ gl.uniform1f(U.dist,asp>1.2?36:52);gl.uniform1f(U.sx,asp>1.2?.36:0);gl.uniform3fv(U.t,tint[S.t]);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ for(const m of meshes){gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(P,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(K,3,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(P);gl.enableVertexAttribArray(K);
+  const [x,y,z]=m.pos;gl.uniform3f(U.o,m.cloud?(x+t*.7+35)%70-35:x,y+(m.cloud?0:Math.sin(t*.8+m.phase)*.5),z);gl.drawArrays(gl.TRIANGLES,0,m.n)}};
+}
+let last=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function loop(t){if(t-last>32){last=t;draw(t)}requestAnimationFrame(loop)}
+addEventListener('resize',()=>draw(last));
+
+/* скины: свои, рисуются кодом в формате 64×64 */
+const skins=[['Неон',0,'#1b1d3a','#27f0d0','#20224a','#e8b48c','#ff4fd8'],['Лесник',0,'#4a3222','#3f7d3a','#5a4632','#d9a074','#2b1a10'],['Астронавт',100,'#dfe6f2','#f4f6fb','#b9c2d6','#f0c4a0','#ff9d2e'],['Ночной кот',100,'#17151f','#2c2740','#1d1a2b','#3a3550','#ffd84a'],['Лавовый',150,'#2a1010','#c4361f','#3a1a14','#7a3a2a','#ffb300'],['Ледяной',150,'#cfefff','#4aa8e0','#2d5f9a','#e9f6ff','#1546a0'],['Робот',200,'#7d8799','#aeb8c8','#5c6577','#c9d1de','#ff3b3b'],['Золотой',300,'#b8860b','#ffcf3f','#8a6410','#f3c58f','#3ad1ff']];
+/* части: ширина, высота, глубина, развёртка u,v, позиция x,y */
+const parts=[[8,8,8,0,0,0,-12],[8,12,4,16,16,0,-2],[4,12,4,40,16,-6,-2],[4,12,4,32,48,6,-2],[4,12,4,0,16,-2,10],[4,12,4,16,48,2,10]];
+const rects=(w,h,d,u,v)=>({front:[u+d,v+d,w,h],back:[u+2*d+w,v+d,w,h],right:[u,v+d,d,h],left:[u+d+w,v+d,d,h],top:[u+d,v,w,d],bottom:[u+d+w,v,w,d]});
+function paint([,,hair,shirt,pants,skin,accent]){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+ const R=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+ parts.forEach(([w,h,d,u,v],i)=>{for(const [side,[x,y,a,b]] of Object.entries(rects(w,h,d,u,v))){
+  R(x,y,a,b,i===0?skin:i<4?shirt:pants);
+  if(i===0){if(side==='top'||side==='back')R(x,y,a,b,hair);else if(side!=='bottom')R(x,y,a,2,hair)}
+  else if(side!=='top'&&side!=='bottom'){if(i>1&&i<4)R(x,y+9,a,3,skin);if(i>=4)R(x,y+10,a,2,accent)}}});
+ R(9,11,2,2,'#fff');R(13,11,2,2,'#fff');R(10,11,1,2,accent);R(13,11,1,2,accent);R(11,14,2,1,'#5a2a24');
+ R(22,22,4,4,accent);R(20,30,8,2,accent);return c}
+function flat(img){const c=document.createElement('canvas');c.width=16;c.height=32;const g=c.getContext('2d');
+ parts.forEach(([w,h,d,u,v,x,y])=>g.drawImage(img,...rects(w,h,d,u,v).front,8+x-w/2,16+y-h/2,w,h));return c}
+const K=8;
+function show(){const s=skins[S.sel],img=paint(s),m=$('model');m.textContent='';
+ for(const [w,h,d,u,v,x,y] of parts){const p=document.createElement('div');p.style.transform=`translate3d(${x*K}px,${(y+1)*K}px,0)`;
+  const r=rects(w,h,d,u,v);
+  for(const [side,t] of Object.entries({front:`translateZ(${d*K/2}px)`,back:`rotateY(180deg) translateZ(${d*K/2}px)`,right:`rotateY(-90deg) translateZ(${w*K/2}px)`,left:`rotateY(90deg) translateZ(${w*K/2}px)`,top:`rotateX(90deg) translateZ(${h*K/2}px)`,bottom:`rotateX(-90deg) translateZ(${h*K/2}px)`})){
+   const [a,b,cw,ch]=r[side],f=document.createElement('canvas');f.width=cw;f.height=ch;f.getContext('2d').drawImage(img,a,b,cw,ch,0,0,cw,ch);
+   f.style.cssText=`width:${cw*K}px;height:${ch*K}px;left:${-cw*K/2}px;top:${-ch*K/2}px;transform:${t};filter:brightness(${side==='front'?1:side==='top'?1.1:.78})`;p.append(f)}
+  m.append(p)}
+ const has=!s[1]||S.own.includes(S.sel);$('sname').textContent=s[0];$('buy').textContent=has?'Получить скин':`Купить за ${s[1]} 🪙`;
+ $('coins').textContent=S.coins;$('get').hidden=true;$('png').src=has?img.toDataURL():'';
+ document.querySelectorAll('.skin').forEach((e,i)=>e.classList.toggle('sel',i===S.sel))}
+skins.forEach((s,i)=>{const b=document.createElement('button');b.className='glass skin';const n=document.createElement('div');n.textContent=s[0];const pr=document.createElement('small');pr.textContent=s[1]?s[1]+' 🪙':'бесплатно';
+ b.append(flat(paint(s)),n,pr);b.onclick=()=>{S.sel=i;save();show();$('msg').textContent='Крутите персонажа пальцем';$('stage').scrollIntoView({block:'center'})};$('list').append(b)});
+$('buy').onclick=()=>{const s=skins[S.sel];if(s[1]&&!S.own.includes(S.sel)){if(S.coins<s[1]){$('msg').textContent='Не хватает демо-монет';return}S.coins-=s[1];S.own.push(S.sel);save();show();$('msg').textContent='Куплено!'}else $('get').hidden=false};
+let ry=-25,drag=null;const turn=()=>$('model').style.transform=`rotateX(-8deg) rotateY(${ry}deg)`;
+$('stage').onpointerdown=e=>{drag=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)};
+$('stage').onpointermove=e=>{if(drag!==null){ry+=(e.clientX-drag)*.8;drag=e.clientX;turn()}};
+$('stage').onpointerup=$('stage').onpointercancel=()=>drag=null;
+show();turn();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(drag===null){ry+=.6;turn()}},30);
+draw(0);if(!still)requestAnimationFrame(loop);
+</script></body></html>
