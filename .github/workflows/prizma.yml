@@ -27,8 +27,8 @@ jobs:
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
       - run: |
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleDebug -Darch=arm64
+          ./gradlew ZalithLauncher:assembleRelease -Darch=arm64
       - uses: actions/upload-artifact@v7
         with:
           name: prizma-arm64
-          path: ZalithLauncher/build/outputs/apk/debug/*.apk
+          path: ZalithLauncher/build/outputs/apk/release/*.apk
