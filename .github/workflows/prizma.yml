@@ -8,6 +8,11 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # arm: старые 32-битные телефоны, arm64: остальные
+        arch: [arm64, arm]
     steps:
       - uses: actions/checkout@v6
         with:
@@ -29,8 +34,8 @@ jobs:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           chmod +x gradlew
-          ./gradlew ZalithLauncher:assembleRelease -Darch=arm64
+          ./gradlew ZalithLauncher:assembleRelease -Darch=${{ matrix.arch }}
       - uses: actions/upload-artifact@v7
         with:
-          name: prizma-arm64
+          name: prizma-${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/release/*.apk

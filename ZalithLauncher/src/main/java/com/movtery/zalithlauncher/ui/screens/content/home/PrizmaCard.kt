@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.components.BackgroundCard
 
 /** Переходы меню Prizma на главном экране */
@@ -33,6 +32,14 @@ class PrizmaMenu(
 
 val LocalPrizmaMenu = staticCompositionLocalOf<PrizmaMenu?> { null }
 
+/** Кнопки, убранные из верхней панели */
+class PrizmaExtras(
+    val online: () -> Unit,
+    val files: () -> Unit
+)
+
+val LocalPrizmaExtras = staticCompositionLocalOf<PrizmaExtras?> { null }
+
 private val tips = listOf(
     "Игра тормозит? Уменьшите дальность прорисовки.",
     "Шейдеры лучше ставить на мощный телефон.",
@@ -43,7 +50,7 @@ private val tips = listOf(
 private val answers = listOf(
     "Игра не запускается" to "Проверьте, что версия установлена до конца и выбран аккаунт. Затем попробуйте другую версию.",
     "Ошибка 403 в мирах или шейдерах" to "Это каталог CurseForge: ему нужен ключ. Для шейдеров выберите платформу Modrinth.",
-    "Всё лагает" to "Выключите стекло кнопкой на главном экране и уменьшите дальность прорисовки.",
+    "Всё лагает" to "Уменьшите дальность прорисовки и выберите версию игры постарше.",
     "Версия недоступна" to "Не все загрузчики модов есть для каждой версии игры. Выберите другой загрузчик или версию."
 )
 
@@ -51,7 +58,7 @@ private val answers = listOf(
 @Composable
 fun PrizmaCard() {
     val menu = LocalPrizmaMenu.current
-    val glass = LauncherSettings.backgroundBlur.state > 0
+    val extras = LocalPrizmaExtras.current
     var support by remember { mutableStateOf(false) }
     val tip = remember { tips.random() }
 
@@ -68,12 +75,10 @@ fun PrizmaCard() {
                     FilledTonalButton(onClick = menu.downloads) { Text("Скачать") }
                     FilledTonalButton(onClick = menu.account) { Text("Аккаунт") }
                 }
-                FilledTonalButton(
-                    onClick = {
-                        LauncherSettings.backgroundBlur.save(if (glass) 0 else 24)
-                        LauncherSettings.launcherBackgroundOpacity.save(if (glass) 100 else 55)
-                    }
-                ) { Text(if (glass) "Убрать стекло" else "Вернуть стекло") }
+                if (extras != null) {
+                    FilledTonalButton(onClick = extras.online) { Text("Игра по сети") }
+                    FilledTonalButton(onClick = extras.files) { Text("Файлы") }
+                }
                 FilledTonalButton(onClick = { support = true }) { Text("Помощь") }
             }
         }
