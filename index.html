@@ -15,6 +15,9 @@ button,a{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text
 .gold{background:linear-gradient(180deg,#ffe29a,#ffc247);color:#2a1c00;font-weight:700}
 summary{cursor:pointer;font-weight:700}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.px{position:fixed;width:8px;height:8px;pointer-events:none;z-index:20;animation:px .7s ease-out forwards}
+@keyframes px{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
+.rise{animation:rise .6s ease-out}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 <style>
@@ -32,18 +35,27 @@ small{opacity:.75}
 <div class="wrap">
 <nav class="glass"><b>PRIZMA</b><div><a class="btn" href="#about">Лаунчер</a><a class="btn" href="#install">Скачать</a><a class="btn" href="#mine">Игра</a><a class="btn" href="#shop">Скины</a></div></nav>
 <section><div class="glass card" style="max-width:560px;padding:26px"><h1>Minecraft прямо в кармане</h1><p id="splash" style="color:#ffd166;font-weight:700;margin-bottom:8px"></p>
-<p style="margin-bottom:18px">Prizma Launcher для Android: игра, версии и моды на телефоне.</p>
-<div class="row"><a class="btn gold" href="#install">⬇ Скачать для Android</a><a class="btn glass" href="#shop">Выбрать скин</a><button class="btn glass" id="sky">🌗 Небо</button></div></div></section>
+<p style="margin-bottom:18px">Prizma Launcher для Android и Windows: свои скины, 3D-оформление и кнопка «Играть» без лишней суеты.</p>
+<div class="row"><a class="btn gold" href="#install">⬇ Скачать лаунчер</a><a class="btn glass" href="#shop">Выбрать скин</a><button class="btn glass" id="sky">🌗 Небо</button></div></div></section>
 <section id="about"><h2>Что внутри</h2><div class="grid">
 <div class="glass card"><b>Стекло по желанию</b><p>Не нравится или тормозит: выключается одной кнопкой.</p></div>
 <div class="glass card"><b>Помощь внутри</b><p>Бот с ответами на частые вопросы.</p></div>
 <div class="glass card"><b>Java Edition</b><p>Установка версий и модов на телефоне.</p></div>
 <div class="glass card"><b>Открытый код</b><p>GPL-3.0, на базе Zalith Launcher 2.</p></div></div></section>
-<section id="install"><h2>Как установить</h2><div class="grid">
-<div class="glass card"><b>1. Скачайте</b><p>Откройте сборку на GitHub и возьмите prizma-arm64. Нужен вход в GitHub.</p></div>
-<div class="glass card"><b>2. Распакуйте</b><p>Внутри ZIP-архива лежит APK.</p></div>
-<div class="glass card"><b>3. Установите</b><p>Откройте APK и разрешите установку.</p></div></div>
-<p style="margin-top:14px"><a class="btn gold" href="https://github.com/prizma-launcher/prizma-launcher.github.io/actions">Открыть сборки</a></p></section>
+<section id="install"><h2>Скачать лаунчер</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+<div class="glass card"><b>🖥 Windows</b><p>Файл Prizma.exe. Версия для компьютера пока запускает официальный демо-режим Minecraft.</p><p style="margin-top:12px"><a class="btn gold" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/windows/Prizma.exe">⬇ Скачать для Windows</a></p></div>
+<div class="glass card"><b>📱 Android</b><p>Для большинства телефонов. Нужен Android 8 или новее.</p><p style="margin-top:12px"><a class="btn gold" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm64.apk">⬇ Скачать APK</a></p></div>
+<div class="glass card"><b>📟 Старый телефон</b><p>Для 32-битных устройств с Android 8 или новее.</p><p style="margin-top:12px"><a class="btn glass" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm.apk">⬇ APK 32-бит</a></p></div></div>
+<div class="glass card" style="margin-top:12px"><b>Как установить на телефоне</b><p>Нажмите «Скачать APK», дождитесь загрузки, откройте файл и разрешите установку из этого источника. Если телефон пишет, что приложение не устанавливается, попробуйте 32-битный вариант.</p>
+<b style="display:block;margin-top:10px">Как запустить на компьютере</b><p>Скачайте Prizma.exe и откройте его. Файл не подписан, поэтому Windows может показать предупреждение: нажмите «Подробнее», затем «Выполнить в любом случае». Выберите версию и нажмите «Установить и играть»: игра и Java скачаются сами.</p></div></section>
+<section><h2>Лаунчер для компьютера</h2><div class="glass card"><img src="launcher.jpg" alt="Главный экран Prizma для Windows: персонаж, коллекция скинов, ящики и кнопка игры" style="width:100%;border-radius:12px;display:block" loading="lazy">
+<p style="margin-top:12px">Слева меню и ваш профиль, рядом персонаж, которого можно крутить мышкой. В середине коллекции скинов и ящики за игровые монеты, а внизу выбор версии и большая зелёная кнопка.</p></div></section>
+<section><h2>О проекте</h2><div class="glass card" style="font-size:15px">
+<p>Prizma начинался с простой идеи: сделать свой лаунчер, который приятно открыть. Не скучный список кнопок, а маленький мир с островами, персонажем и скинами, нарисованными по пикселям.</p>
+<p style="margin-top:10px">Android-версия построена на открытом проекте Zalith Launcher 2. Это неофициальная модифицированная версия: у неё своё название, значок, 3D-фон и меню на главном экране. Версия для Windows написана отдельно.</p>
+<p style="margin-top:10px">Скины здесь свои: Худи, Рыжая, Фермер, Скейтер, Шахтёр, Панда и Ниндзя. Их можно примерить прямо на сайте, заставить персонажа ходить и сохранить картинку себе.</p>
+<p style="margin-top:10px">Монеты ненастоящие. Их копают в мини-игре, а платить деньгами на сайте негде и не за что.</p>
+<p style="margin-top:10px">Проект молодой, поэтому что-то может работать не так. Напишите автору, что сломалось и что добавить: лаунчер становится лучше после каждой такой жалобы.</p></div></section>
 <section><h2>Вопросы</h2>
 <details class="glass card" style="margin-bottom:10px"><summary>Это официальный Minecraft?</summary><p>Нет. Это неофициальный лаунчер для Java Edition.</p></details>
 <details class="glass card" style="margin-bottom:10px"><summary>На каких телефонах работает?</summary><p>Android 8 и новее, сборка для 64-битных (arm64) устройств.</p></details>
@@ -71,7 +83,8 @@ small{opacity:.75}
 <div id="get" hidden style="text-align:center;margin-top:14px"><img id="png" alt="Файл скина"><p><small>Зажмите картинку пальцем и выберите «Сохранить». Затем добавьте её в лаунчере в разделе аккаунта.</small></p></div>
 <p style="text-align:center"><small id="msg" role="status">Крутите персонажа пальцем</small></p></div>
 <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div></section>
-<p style="margin-top:40px;text-align:center"><small>Неофициальный проект, не связан с Mojang и Microsoft. Монеты ненастоящие, оплаты на сайте нет.</small></p>
+<p style="margin-top:40px;text-align:center"><small><a href="https://github.com/prizma-launcher/prizma-launcher.github.io/tree/prizma" style="text-decoration:underline">Исходный код (GPL-3.0)</a></small></p>
+<p style="text-align:center"><small>Неофициальный проект, не связан с Mojang и Microsoft. Монеты ненастоящие, оплаты на сайте нет.</small></p>
 </div>
 <script>
 const $=id=>document.getElementById(id);const S={t:0,coins:500,own:[],sel:0};
@@ -222,4 +235,12 @@ $('block').onclick=()=>{hits++;if(navigator.vibrate)navigator.vibrate(15);
  if(hits>=block[3]){S.coins+=block[4];mined++;save();$('coins').textContent=S.coins;$('bmsg').textContent=`${block[0]}: +${block[4]} 🪙. Добыто блоков: ${mined}`;next()}else drawBlock()};
 next();
 
+</script><script>
+/* эффекты: пиксельные искры по нажатию и появление блоков при прокрутке */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ addEventListener('click',e=>{if(!e.clientX)return;for(let i=0;i<10;i++){const d=document.createElement('i');d.className='px';
+  d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${['#ffd166','#4ee6e0','#ff6fcf','#6fcf4a'][i%4]};--x:${Math.random()*120-60}px;--y:${Math.random()*120-60}px`;
+  document.body.append(d);setTimeout(()=>d.remove(),700)}});
+ const o=new IntersectionObserver(list=>list.forEach(v=>{if(v.isIntersecting){v.target.classList.add('rise');o.unobserve(v.target)}}));
+ document.querySelectorAll('section').forEach(x=>o.observe(x))}
 </script></body></html>
