@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Prizma Launcher</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.4 "Segoe UI",sans-serif;color:#fff;background:#0b0d22;height:100vh;overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;display:grid;grid-template-columns:240px 1fr;grid-template-rows:1fr auto;height:100vh;gap:12px;padding:12px}
+.panel{background:#161935;border:2px solid #3a3f74;border-radius:14px}
+aside{display:flex;flex-direction:column;padding:14px;min-height:0}
+h1{font-size:20px;letter-spacing:.2em}aside small{opacity:.6;margin-bottom:10px}
+#list{overflow:auto;flex:1;display:flex;flex-direction:column;gap:4px}
+button{font:inherit;color:#fff;background:#232752;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
+button:hover{filter:brightness(1.25)}button.sel{background:#ffc247;color:#2a1c00;font-weight:700}
+section{position:relative;min-height:0}
+#tools{position:absolute;right:0;top:0;display:flex;gap:8px}
+#skins{position:absolute;left:0;right:0;bottom:0;display:none;gap:8px;padding:10px;overflow-x:auto}
+#skins button{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px}
+#skins canvas{width:48px;height:96px;image-rendering:pixelated}
+footer{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 16px}
+#info{flex:1;min-width:0}#text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar{height:8px;background:#0005;border-radius:4px;margin-top:6px;overflow:hidden}#fill{height:100%;width:0;background:#4ee6a0}
+#play{font-size:24px;font-weight:800;padding:12px 56px;background:#3fae4c;border-bottom:4px solid #2a7a34}
+#play:disabled{opacity:.5;cursor:default}
+</style></head><body>
+<canvas id="bg"></canvas>
+<main>
+<aside class="panel"><h1>PRIZMA</h1><small>неофициальный лаунчер</small><div id="list">Загружаю версии…</div></aside>
+<section><div id="tools"><button id="sky">Небо</button><button id="toggle">Скины</button></div><div id="skins" class="panel"></div></section>
+<footer class="panel"><div id="info"><div id="text">Выберите версию и нажмите «Играть»</div><div id="bar"><div id="fill"></div></div></div><button id="play" disabled>ИГРАТЬ</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);const S={t:0};
+/* 3D-фон на WebGL */
+const c=$('bg'),gl=c.getContext('webgl',{antialias:true});
+const sky=['linear-gradient(#181c52,#8a5a9e 55%,#ff9a76)','linear-gradient(#2f6fd6,#72b7f5 55%,#d8f2ff)','radial-gradient(2px 2px at 20% 15%,#fff,transparent),radial-gradient(1px 1px at 70% 25%,#fff,transparent),radial-gradient(1px 1px at 45% 8%,#fff,transparent),linear-gradient(#02030f,#101845 60%,#33428a)'];
+const tint=[[1.08,.92,.92],[1.05,1.05,1.05],[.5,.56,.9]];
+let draw=()=>{c.style.background=sky[S.t]};
+if(gl){
+const prog=gl.createProgram();
+[[gl.VERTEX_SHADER,`attribute vec3 p,k;uniform vec3 o;uniform float a,b,asp,dist,sx;varying vec3 col;varying float z;
+void main(){vec3 v=p+o;float C=cos(a),S=sin(a);v.xz=mat2(C,S,-S,C)*v.xz;v.y-=1.;float D=cos(b),T=sin(b);v.yz=mat2(D,T,-T,D)*v.yz;
+float w=dist-v.z;col=k;z=w;gl_Position=vec4(v.x*2.2/asp+sx*w,v.y*2.2,(w-20.)*w/80.,w);}`],
+[gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 t;varying vec3 col;varying float z;
+void main(){gl_FragColor=vec4(col*t,1.)*clamp((75.-z)/35.,.35,1.);}`]].forEach(([type,src])=>{const h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);gl.attachShader(prog,h)});
+gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
+const U={};['o','a','b','asp','dist','sx','t'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+const P=gl.getAttribLocation(prog,'p'),K=gl.getAttribLocation(prog,'k');
+/* грани куба: 4 угла и яркость */
+const faces=[[[0,1,0,1,1,0,1,1,1,0,1,1],1],[[0,0,1,1,0,1,1,1,1,0,1,1],.82],[[1,0,0,0,0,0,0,1,0,1,1,0],.6],[[1,0,1,1,0,0,1,1,0,1,1,1],.68],[[0,0,0,0,0,1,0,1,1,0,1,0],.74],[[0,0,0,1,0,0,1,0,1,0,0,1],.45]];
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function box(d,x,y,z,w,h,l,hex,noise=.12){const n=parseInt(hex,16),m=1-noise/2+rnd()*noise;
+ for(const [q,light] of faces)for(const i of[0,1,2,0,2,3])d.push(x+q[i*3]*w,y+q[i*3+1]*h,z+q[i*3+2]*l,(n>>16)/255*light*m,(n>>8&255)/255*light*m,(n&255)/255*light*m)}
+function island(d,r){for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++){const q=Math.hypot(x,z)/r;if(q>1.08)continue;
+ box(d,x,-1,z,1,1,1,'62b84c',.2);const deep=Math.max(1,(1-q*q)*r*1.1+rnd()*2|0);
+ for(let y=1;y<=deep;y++)box(d,x,-1-y,z,1,1,1,y<3?'8c5d3c':'625a70',.22)}}
+function tree(d,x,z){box(d,x+.2,0,z+.2,.6,2.4,.6,'6b4429');box(d,x-1,2,z-1,3,1,3,'2f8f49');box(d,x-1,3,z-1,3,.8,3,'3aa255');box(d,x,3.8,z,1,1,1,'4ab862')}
+const meshes=[];
+function mesh(pos,phase,build,cloud){const d=[];build(d);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);meshes.push({buf,n:d.length/6,pos,phase,cloud})}
+mesh([0,0,0],0,d=>{island(d,7);tree(d,-5,-2);tree(d,-4,3);tree(d,5,2);
+ box(d,-2,0,-3,4,2.6,3,'c99260');for(let i=0;i<3;i++)box(d,-2.5+i*.6,2.6+i*.6,-3.5+i*.3,5-i*1.2,.6,4-i*.6,'c4453c');
+ box(d,-.4,0,-.05,.8,1.6,.1,'2a1c20');box(d,-1.6,.9,-.05,.7,.7,.1,'ffe08a',0);box(d,.9,.9,-.05,.7,.7,.1,'ffe08a',0);
+ box(d,2.4,0,1,.6,3.8,.7,'241242');box(d,4.8,0,1,.6,3.8,.7,'241242');box(d,2.4,3.8,1,3,.6,.7,'241242');box(d,3,0,1.25,1.8,3.8,.2,'b35cff',0);
+ for(let i=0;i<30;i++){const x=rnd()*10-5,z=rnd()*5+.8;box(d,x,0,z,.2,.35,.2,['ffd84a','ff6478','ffffff'][i%3])}});
+mesh([-14,4,-7],2,d=>{island(d,3);tree(d,-1,0)});
+mesh([13,-3,-8],4,d=>{island(d,3);tree(d,0,-1)});
+mesh([9,7,-16],1,d=>{island(d,2)});
+mesh([-9,-5,7],3,d=>{island(d,1)});
+for(let i=0;i<7;i++)mesh([i*9-30,7+rnd()*6,-14-rnd()*10],i,d=>{box(d,0,0,0,5,1,2.5,'ffffff',0);box(d,1,1,.4,2.6,.8,1.8,'f4f6ff',0)},1);
+let px=0,py=0,cx=0,cy=0;
+draw=(time=0)=>{c.style.background=sky[S.t];const r=Math.min(devicePixelRatio,1.5),W=innerWidth*r|0,H=innerHeight*r|0;
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}gl.viewport(0,0,W,H);
+ cx+=(px-cx)*.08;cy+=(py-cy)*.08;const t=time/1000,asp=W/H;
+ gl.uniform1f(U.asp,asp);gl.uniform1f(U.a,Math.sin(t*.12)*.55+.35+cx*.7);gl.uniform1f(U.b,.38+cy*.25);
+ gl.uniform1f(U.dist,asp>1.2?36:52);gl.uniform1f(U.sx,asp>1.2?.36:0);gl.uniform3fv(U.t,tint[S.t]);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ for(const m of meshes){gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(P,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(K,3,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(P);gl.enableVertexAttribArray(K);
+  const [x,y,z]=m.pos;gl.uniform3f(U.o,m.cloud?(x+t*.7+35)%70-35:x,y+(m.cloud?0:Math.sin(t*.8+m.phase)*.5),z);gl.drawArrays(gl.TRIANGLES,0,m.n)}};
+}
+
+const loop=time=>{draw(time);setTimeout(()=>requestAnimationFrame(loop),25)};requestAnimationFrame(loop);
+/* скины в формате 64×64: каждый нарисован по пикселям */
+const P0={w:'#ffffff',k:'#1d1a22',m:'#8c4a3c'};
+const L=t=>t.split(' ');
+const head=(front,side,back,top)=>({front:L(front),side:L(side),back:L(back),top:L(top)});
+const full=c=>Array(8).fill(c.repeat(8)).join(' ');
+const hairShort=head('hhhhhhhh hhhhhhhh hssssssh ssssssss swessews sssnnsss ssmmmmss ssssssss',
+ 'hhhhhhhh hhhhhhhh hhhhhsss hhhhssss hhhsssss hhssssss ssssssss ssssssss',
+ 'hhhhhhhh hhhhhhhh hhhhhhhh hhhhhhhh hhhhhhhh hhhhhhhh shhhhhhs ssssssss',full('h'));
+const hairLong=head('hhhhhhhh hhhhhhhh hhsssshh hssssssh hwessewh hssnnssh hssmmssh hhsssshh',
+ 'hhhhhhhh hhhhhhhh hhhhhhss hhhhhhss hhhhhhss hhhhhhss hhhhhhss hhhhhhss',full('h'),full('h'));
+const cap=head('cccccccc cccccccc hssssssh ssssssss swessews sssnnsss sssmmsss ssssssss',
+ 'cccccccc cccccccc hhhhhsss hhhhssss hhssssss hsssssss ssssssss ssssssss',
+ 'cccccccc cccccccc cccccccc hhhhhhhh hhhhhhhh hhhhhhhh shhhhhhs ssssssss',full('c'));
+const helmet=head('cccccccc cccyyccc cccccccc ssssssss swessews sssnnsss sbbbbbbs sbbmmbbs',
+ 'cccccccc cccccccc cccccccc hhhsssss hhssssss hhssssbb ssssbbbb sssbbbbb',
+ 'cccccccc cccccccc cccccccc hhhhhhhh hhhhhhhh hhhhhhhh shhhhhhs ssssssss',full('c'));
+const ninja=head('kkkkkkkk kkkkkkkk rrrrrrrr kssssssk kwesswek kkkkkkkk kkkkkkkk kkkkkkkk',
+ 'kkkkkkkk kkkkkkkk rrrrrrrr kkkkkkks kkkkkkkk kkkkkkkk kkkkkkkk kkkkkkkk',
+ 'kkkkkkkk kkkkkkkk rrrrrrrr kkkrrkkk kkkrkrkk kkkkkkkk kkkkkkkk kkkkkkkk',full('k'));
+const panda=head('kkwwwwkk kwwwwwwk wwwwwwww wssssssw kwesswek sssnnsss ssmmmmss wwssssww',
+ 'wwwwwkkw wwwwkkkw wwwwwwww wwwwwwww wwwwwwww wwwwwwww wwwwwwww wwwwwwww',full('w'),'kkwwwwkk kkwwwwkk wwwwwwww wwwwwwww wwwwwwww wwwwwwww wwwwwwww wwwwwwww');
+const body=t=>L(t), sleeve=L('tttt tttt tttt tttt tttt tttt tttt tttt TTTT ssss ssss ssss'),
+ short=L('tttt tttt tttt TTTT ssss ssss ssss ssss ssss ssss ssss ssss'),
+ jeans=L('pppp pppp pppp pppp pppp Pppp pppp pppp pppp PPPP oooo OOOO');
+const hoodie=body('ttTssTtt ttWttWtt ttWttWtt ttWttWtt tttttttt tttttttt ttTTTTtt tTttttTt tTttttTt TTTTTTTT pppppppp ppppPppp');
+const tee=body('tttsSttt tttttttt TTTTTTTT tttttttt TTTTTTTT tttttttt TTTTTTTT tttttttt TTTTTTTT tttttttt kkkyykkk pppppppp');
+const overall=body('ttsssstt tPttttPt tPttttPt tPPPPPPt ttPyPyPt ttPPPPtt tPPPPPPt tPPPPPPt PPPPPPPP PPPPPPPP PPPPPPPP pppppppp');
+const vest=body('yttssTty ytttttty yyttttyy yytttTyy yyttttyy ooooyooo yyttttyy yytttTyy yyttttyy kkkkkkkk kkkyykkk pppppppp');
+const belt=body('kkkrrkkk kkkkrkkk kkkkkrkk kkkkkkkk kkkkkkkk kkkkkkkk kkkkkkkk kkkkkkkk kkkkkkkk rrrrrrrr kkkkkrrk kkkkkkrk');
+const mk=(s,t,T,p,P,o,O,extra)=>({s,n:s,e:'#2f3f63',h:'#4a2f1f',t,T,p,P,o,O,W:'#e8e4da',y:'#e9b93c',r:'#b8323a',c:'#c23b3b',b:'#7a4a2a',...extra});
+const skins=[
+ ['Худи',0,hairShort,hoodie,sleeve,mk('#d9a67c','#6d737d','#575c66','#34496e','#283a59','#e6e2da','#8d8a85',{n:'#c48e66'})],
+ ['Рыжая',0,hairLong,tee,short,mk('#eab894','#4f7d4a','#d9d2b8','#4b3b56','#3b2f45','#5a3a28','#3d281c',{h:'#b3552a',n:'#d39c78',e:'#3f6b3a'})],
+ ['Фермер',100,hairShort,overall,sleeve,mk('#c98d62','#b04436','#8c3228','#3d5a86','#304869','#6b4a2e','#48311e',{h:'#c99a4b',n:'#b0764f'})],
+ ['Скейтер',100,cap,tee,short,mk('#b9805a','#e3e0d6','#2f6f7a','#7d715a','#665c49','#c23b3b','#e8e4da',{n:'#a06c49',h:'#241a16',c:'#2f6f7a'})],
+ ['Шахтёр',150,helmet,vest,sleeve,mk('#d29b72','#6a5848','#54463a','#46464f','#37373f','#4a3424','#2f2118',{n:'#b98460',c:'#d8a51f',y:'#ffe58a',o:'#4a3424',h:'#5a3b26'})],
+ ['Панда',200,panda,hoodie,sleeve,mk('#e6b48e','#eceae4','#26232b','#4a4d57','#3a3d45','#26232b','#eceae4',{w:'#eceae4',n:'#d09b76'})],
+ ['Ниндзя',300,ninja,belt,sleeve,mk('#c99470','#26232b','#1b191f','#26232b','#1b191f','#1b191f','#111014',{t:'#2c2933'})]
+];
+/* части: ширина, высота, глубина, развёртка u,v, позиция x,y */
+const parts=[[8,8,8,0,0,0,-12],[8,12,4,16,16,0,-2],[4,12,4,40,16,-6,-2],[4,12,4,32,48,6,-2],[4,12,4,0,16,-2,10],[4,12,4,16,48,2,10]];
+const rects=(w,h,d,u,v)=>({front:[u+d,v+d,w,h],back:[u+2*d+w,v+d,w,h],right:[u,v+d,d,h],left:[u+d+w,v+d,d,h],top:[u+d,v,w,d],bottom:[u+d+w,v,w,d]});
+function paint([name,,hd,bd,arm,pal]){const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');
+ const col={...P0,...pal};let seed=name.length*977+name.charCodeAt(0);const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const put=(x,y,ch)=>{const n=parseInt((col[ch]||col.s).slice(1),16),m='wekm'.includes(ch)?1:.93+rnd()*.12;
+  g.fillStyle=`rgb(${(n>>16)*m|0},${(n>>8&255)*m|0},${(n&255)*m|0})`;g.fillRect(x,y,1,1)};
+ parts.forEach(([w,h,d,u,v],i)=>{for(const [side,[x,y,a,b]] of Object.entries(rects(w,h,d,u,v))){
+  for(let j=0;j<b;j++)for(let k=0;k<a;k++){let ch;
+   if(i===0){const map=side==='front'?hd.front:side==='back'?hd.back:side==='top'?hd.top:side==='bottom'?null:hd.side;
+    ch=map?map[j][side==='left'?a-1-k:k]:'s'}
+   else{const map=i===1?bd:i<4?arm:jeans;
+    if(side==='top')ch=map[0][0];else if(side==='bottom')ch=map[11][0];
+    else if(i===1&&side==='front')ch=map[j][k];
+    else if(i===1){ch=map[j][side==='back'?k:0];if(side==='back'&&'sSWy'.includes(ch))ch='t'}
+    else ch=map[j][k]}
+   put(x+k,y+j,ch)}}});
+ return cv}
+function flat(img){const c=document.createElement('canvas');c.width=16;c.height=32;const g=c.getContext('2d');
+ parts.forEach(([w,h,d,u,v,x,y])=>g.drawImage(img,...rects(w,h,d,u,v).front,8+x-w/2,16+y-h/2,w,h));return c}
+
+$('sky').onclick=()=>S.t=(S.t+1)%3;
+$('toggle').onclick=()=>$('skins').style.display=$('skins').style.display==='flex'?'none':'flex';
+skins.forEach((s,i)=>{const img=paint(s),b=document.createElement('button'),p=document.createElement('canvas');p.width=16;p.height=32;
+ const g=p.getContext('2d');parts.forEach(([w,h,d,u,v,x,y])=>g.drawImage(img,...rects(w,h,d,u,v).front,8+x-w/2,16+y-h/2,w,h));
+ b.append(p,s[0]);b.title='Сохранить скин в «Загрузки»';
+ b.onclick=async()=>$('text').textContent='Скин сохранён: '+await pywebview.api.save_skin(i,img.toDataURL());$('skins').append(b)});
+let version=null,wasBusy=false;
+async function start(){
+ try{const all=await pywebview.api.versions();$('list').textContent='';
+  all.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{version=v;document.querySelectorAll('#list button').forEach(e=>e.classList.toggle('sel',e===b))};$('list').append(b)});
+  $('list').firstChild.click();$('play').disabled=false}
+ catch(e){$('list').textContent='Нет связи. Проверьте интернет и перезапустите.'}
+ setInterval(async()=>{const s=await pywebview.api.status();$('play').disabled=s.busy||!version;
+  if(s.busy||wasBusy){$('text').textContent=s.text;$('fill').style.width=(s.max?100*s.value/s.max:0)+'%'}wasBusy=s.busy},300)}
+$('play').onclick=()=>{$('play').disabled=true;pywebview.api.play(version)};
+addEventListener('pywebviewready',start);
+</script></body></html>

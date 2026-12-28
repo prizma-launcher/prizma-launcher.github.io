@@ -1,0 +1,24 @@
+name: Prizma Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [windows]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: python smoke.py
+        env:
+          PYTHONUTF8: "1"
+      - run: pyinstaller --onefile --noconsole --name Prizma --collect-data minecraft_launcher_lib --add-data "ui.html;." main.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: prizma-windows
+          path: dist/Prizma.exe
