@@ -5,6 +5,9 @@ on:
   push:
     branches: [windows]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -22,3 +25,11 @@ jobs:
         with:
           name: prizma-windows
           path: dist/Prizma.exe
+      - name: Publish download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view windows >/dev/null 2>&1 || gh release create windows --target "$GITHUB_SHA" --title "Prizma для Windows" --notes "Неофициальная сборка Prizma. Исходный код в этом репозитории, лицензия указана в файлах проекта." || true
+          gh release upload windows dist/Prizma.exe --clobber

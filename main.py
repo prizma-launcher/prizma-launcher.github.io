@@ -41,6 +41,9 @@ class Api:
                     break
         return result
 
+    def installed(self):
+        return [item["id"] for item in mll.utils.get_installed_versions(GAME_DIR)]
+
     def status(self):
         return dict(self._state)
 
@@ -86,7 +89,7 @@ def main():
     import webview
 
     webview.create_window("Prizma Launcher (неофициальный)", resource("ui.html"), js_api=Api(),
-                          width=1000, height=660, min_size=(860, 560), background_color="#0b0d22")
+                          width=1240, height=760, min_size=(1100, 700), background_color="#151214")
     webview.start(private_mode=False)  # иначе монеты и скины не сохраняются
 
 
