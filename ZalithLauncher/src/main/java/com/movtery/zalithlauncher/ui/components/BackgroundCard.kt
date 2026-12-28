@@ -32,14 +32,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.UiComposable
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import com.movtery.zalithlauncher.setting.LauncherSettings
 import com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass
 import com.movtery.zalithlauncher.ui.theme.cardColor
-import com.movtery.zalithlauncher.viewmodel.backgroundVisible
 import com.movtery.zalithlauncher.ui.theme.cardTitleColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
 
@@ -52,21 +50,6 @@ private fun flatCardElevation() = CardDefaults.cardElevation(
     draggedElevation = 0.dp,
     disabledElevation = 0.dp
 )
-
-/** 液态玻璃高光描边：左上与右下边缘反光 */
-@Composable
-private fun liquidGlassBorder(enabled: Boolean): BorderStroke? {
-    if (!enabled || !backgroundVisible() || LauncherSettings.backgroundBlur.state == 0) return null
-    return BorderStroke(
-        width = 1.5.dp,
-        brush = Brush.linearGradient(
-            0f to Color.White.copy(alpha = 0.85f),
-            0.35f to Color.White.copy(alpha = 0.08f),
-            0.7f to Color.White.copy(alpha = 0.05f),
-            1f to Color.White.copy(alpha = 0.5f)
-        )
-    )
-}
 
 /**
  * 背景卡片组件，
@@ -83,7 +66,7 @@ fun BackgroundCard(
     ),
     elevation: CardElevation = flatCardElevation(),
     blur: Int = LauncherSettings.backgroundBlur.state,
-    border: BorderStroke? = liquidGlassBorder(influencedByBackground),
+    border: BorderStroke? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -116,7 +99,7 @@ fun BackgroundCard(
     ),
     elevation: CardElevation = flatCardElevation(),
     blur: Int = LauncherSettings.backgroundBlur.state,
-    border: BorderStroke? = liquidGlassBorder(influencedByBackground),
+    border: BorderStroke? = null,
     onClick: () -> Unit,
     enabled: Boolean = true,
     content: @Composable @UiComposable ColumnScope.() -> Unit

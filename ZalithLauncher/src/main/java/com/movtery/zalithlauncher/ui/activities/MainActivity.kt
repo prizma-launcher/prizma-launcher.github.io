@@ -214,8 +214,8 @@ class MainActivity : BaseAppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        //Prizma: 首次启动时安装内置 3D 背景视频
-        removePrizmaBackground()
+        //Prizma: 安装内置 3D 背景视频
+        setupPrizmaBackground()
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)
 
@@ -555,15 +555,25 @@ class MainActivity : BaseAppCompatActivity() {
         }
     }
 
-    /** Убирает 3D-фон, поставленный прошлой версией: он тормозил слабые телефоны */
-    private fun removePrizmaBackground() {
-        val marker = File(filesDir, "prizma_background_seeded")
-        if (!marker.exists()) return
+    /** 只执行一次：装上轻量版 3D 背景并恢复背景模糊，之后不覆盖用户的设置 */
+    private fun setupPrizmaBackground() {
+        val marker = File(filesDir, "prizma_background_v2")
+        if (marker.exists()) return
+        val oldMarker = File(filesDir, "prizma_background_seeded")
+        val target = PathManager.FILE_LAUNCHER_BACKGROUND
         runCatching {
-            val target = PathManager.FILE_LAUNCHER_BACKGROUND
-            //свой фон пользователя не трогаем: сверяем размер со старым встроенным
-            if (target.length() == 673868L) target.delete()
-            marker.delete()
+            //用户自己的背景不覆盖：只替换旧版内置视频（按大小判断）
+            val replaceOld = target.exists() && target.length() == 673868L
+            val firstInstall = !target.exists() && !oldMarker.exists()
+            if (replaceOld || firstInstall) {
+                target.parentFile?.mkdirs()
+                assets.open("prizma_background.mp4").use { input ->
+                    target.outputStream().use { input.copyTo(it) }
+                }
+            }
+            LauncherSettings.backgroundBlur.save(24)
+            LauncherSettings.launcherBackgroundOpacity.save(55)
+            marker.createNewFile()
         }
     }
 
