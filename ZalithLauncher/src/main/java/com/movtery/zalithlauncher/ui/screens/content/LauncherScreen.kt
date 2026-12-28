@@ -107,6 +107,8 @@ import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
 import com.movtery.zalithlauncher.ui.screens.content.elements.VersionIconImage
 import com.movtery.zalithlauncher.ui.screens.content.home.HomeGrid
 import com.movtery.zalithlauncher.ui.screens.content.home.LocalActionMenuDrag
+import com.movtery.zalithlauncher.ui.screens.content.home.LocalPrizmaMenu
+import com.movtery.zalithlauncher.ui.screens.content.home.PrizmaMenu
 import com.movtery.zalithlauncher.ui.screens.content.home.actionMenuDragAnchor
 import com.movtery.zalithlauncher.ui.screens.content.home.actionMenuDragExclusion
 import com.movtery.zalithlauncher.ui.screens.content.home.rememberActionMenuDragState
@@ -206,6 +208,11 @@ fun LauncherScreen(
                 }
 
                 CompositionLocalProvider(
+                    LocalPrizmaMenu provides PrizmaMenu(
+                        versions = toVersionManageScreen,
+                        downloads = { backStackViewModel.navigateToDownload() },
+                        account = toAccountManageScreen
+                    ),
                     LocalUriHandler provides object : UriHandler {
                         override fun openUri(uri: String) {
                             onOpenLink(uri)

@@ -25,7 +25,9 @@ jobs:
             ndk=$(ls -d "$ANDROID_HOME"/ndk/* | sort -V | tail -1)
           fi
           echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
-      - run: |
+      - env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
           chmod +x gradlew
           ./gradlew ZalithLauncher:assembleRelease -Darch=arm64
       - uses: actions/upload-artifact@v7

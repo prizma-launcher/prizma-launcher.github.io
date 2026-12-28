@@ -56,14 +56,14 @@ private fun flatCardElevation() = CardDefaults.cardElevation(
 /** 液态玻璃高光描边：左上与右下边缘反光 */
 @Composable
 private fun liquidGlassBorder(enabled: Boolean): BorderStroke? {
-    if (!enabled || !backgroundVisible()) return null
+    if (!enabled || !backgroundVisible() || LauncherSettings.backgroundBlur.state == 0) return null
     return BorderStroke(
-        width = 1.dp,
+        width = 1.5.dp,
         brush = Brush.linearGradient(
-            0f to Color.White.copy(alpha = 0.55f),
+            0f to Color.White.copy(alpha = 0.85f),
             0.35f to Color.White.copy(alpha = 0.08f),
             0.7f to Color.White.copy(alpha = 0.05f),
-            1f to Color.White.copy(alpha = 0.3f)
+            1f to Color.White.copy(alpha = 0.5f)
         )
     )
 }
