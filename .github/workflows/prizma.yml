@@ -5,6 +5,9 @@ on:
   push:
     branches: [prizma]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,3 +42,12 @@ jobs:
         with:
           name: prizma-${{ matrix.arch }}
           path: ZalithLauncher/build/outputs/apk/release/*.apk
+      - run: cp "$(ls ZalithLauncher/build/outputs/apk/release/*.apk | head -1)" "prizma-${{ matrix.arch }}.apk"
+      - name: Publish download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view android >/dev/null 2>&1 || gh release create android --target "$GITHUB_SHA" --title "Prizma для Android" --notes "Неофициальная сборка Prizma. Исходный код в этом репозитории, лицензия указана в файлах проекта." || true
+          gh release upload android prizma-${{ matrix.arch }}.apk --clobber
