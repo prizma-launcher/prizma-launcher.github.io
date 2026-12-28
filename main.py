@@ -69,6 +69,10 @@ class Api:
         finally:
             self._state["busy"] = False
 
+    def open_folder(self):
+        os.makedirs(GAME_DIR, exist_ok=True)
+        os.startfile(GAME_DIR)  # только Windows
+
     def save_skin(self, index, data_url):
         folder = os.path.join(os.path.expanduser("~"), "Downloads")
         os.makedirs(folder, exist_ok=True)
@@ -83,7 +87,7 @@ def main():
 
     webview.create_window("Prizma Launcher (неофициальный)", resource("ui.html"), js_api=Api(),
                           width=1000, height=660, min_size=(860, 560), background_color="#0b0d22")
-    webview.start()
+    webview.start(private_mode=False)  # иначе монеты и скины не сохраняются
 
 
 if __name__ == "__main__":
