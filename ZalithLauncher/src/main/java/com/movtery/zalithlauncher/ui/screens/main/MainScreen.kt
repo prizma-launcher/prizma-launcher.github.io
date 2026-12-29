@@ -73,7 +73,6 @@ import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.entryProvider
-import com.movtery.zalithlauncher.BuildKeys
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.coroutine.RegisteredTaskFlow
 import com.movtery.zalithlauncher.coroutine.TaskStage
@@ -349,25 +348,26 @@ private fun <E: TitledNavKey> TopBar(
                 val maxLines = 1
 
                 if (parent == null) {
-                    if (festivals.isEmpty()) {
-                        Text(
-                            text = BuildKeys.LAUNCHER_IDENTIFIER + " · " + stringResource(R.string.prizma_unofficial),
-                            style = style,
-                            softWrap = softWarp,
-                            maxLines = maxLines
-                        )
-                    } else Row {
-                        Text(
-                            text = stringResource(R.string.prizma_unofficial),
-                            style = MaterialTheme.typography.labelSmall,
-                            modifier = Modifier.padding(end = 8.dp),
-                            maxLines = 1
-                        )
-                        FestivalTitleText(
-                            festivals = festivals,
-                            style = style,
-                            maxLines = maxLines
-                        )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(modifier = Modifier.padding(end = 8.dp)) {
+                            Text(
+                                text = stringResource(R.string.prizma_official),
+                                style = MaterialTheme.typography.titleSmall,
+                                maxLines = 1
+                            )
+                            Text(
+                                text = stringResource(R.string.prizma_unofficial),
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1
+                            )
+                        }
+                        if (festivals.isNotEmpty()) {
+                            FestivalTitleText(
+                                festivals = festivals,
+                                style = style,
+                                maxLines = maxLines
+                            )
+                        }
                     }
                 } else {
                     val titleText = if (child != null) {

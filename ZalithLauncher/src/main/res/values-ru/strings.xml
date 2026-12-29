@@ -1248,5 +1248,6 @@
     <string name="generic_help">Справка</string>
     <string name="duration_format">%s дн. %s ч %s мин</string>
     <string name="error_request_timeout">(%s) Истекло время ожидания запроса сервером</string>
-    <string name="prizma_unofficial">Неофициальная модифицированная версия</string>
+    <string name="prizma_official">Официальный Prizma Launcher 🚀 БЕТА</string>
+    <string name="prizma_unofficial">Неофициальная модифицированная версия Zalith Launcher 2</string>
 </resources>
