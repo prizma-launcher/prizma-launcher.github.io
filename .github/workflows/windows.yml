@@ -20,7 +20,7 @@ jobs:
       - run: python smoke.py
         env:
           PYTHONUTF8: "1"
-      - run: pyinstaller --onefile --noconsole --name Prizma --collect-data minecraft_launcher_lib --add-data "ui.html;." main.py
+      - run: pyinstaller --onefile --noconsole --name Prizma --icon icon.ico --add-data "client_id.txt;." --collect-data minecraft_launcher_lib --add-data "ui.html;." main.py
       - uses: actions/upload-artifact@v7
         with:
           name: prizma-windows
