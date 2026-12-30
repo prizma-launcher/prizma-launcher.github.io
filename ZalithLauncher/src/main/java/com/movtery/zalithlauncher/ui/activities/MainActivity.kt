@@ -555,8 +555,17 @@ class MainActivity : BaseAppCompatActivity() {
         }
     }
 
-    /** 只执行一次：装上轻量版 3D 背景并恢复背景模糊，之后不覆盖用户的设置 */
+    /** 只执行一次：装上轻量版 3D 背景，之后不覆盖用户的设置 */
     private fun setupPrizmaBackground() {
+        //只执行一次：关闭背景模糊，卡片改为几乎不透明
+        val solid = File(filesDir, "prizma_solid_v1")
+        if (!solid.exists()) {
+            runCatching {
+                LauncherSettings.backgroundBlur.save(0)
+                LauncherSettings.launcherBackgroundOpacity.save(92)
+                solid.createNewFile()
+            }
+        }
         val marker = File(filesDir, "prizma_background_v2")
         if (marker.exists()) return
         val oldMarker = File(filesDir, "prizma_background_seeded")
@@ -571,8 +580,6 @@ class MainActivity : BaseAppCompatActivity() {
                     target.outputStream().use { input.copyTo(it) }
                 }
             }
-            LauncherSettings.backgroundBlur.save(24)
-            LauncherSettings.launcherBackgroundOpacity.save(55)
             marker.createNewFile()
         }
     }
