@@ -1,5 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><title>Prizma: лаунчер и скины</title>
+<html lang="ru"><head><meta charset="utf-8"><title>Prizma Launcher 🚀 — официальный сайт лаунчера</title>
+<meta name="description" content="Prizma Launcher: лаунчер для Minecraft на Android и Windows. Скачать, магазин скинов и мини-игра.">
+<link rel="canonical" href="https://prizma-launcher.github.io/">
+<link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Prizma Launcher">
+<meta property="og:title" content="Prizma Launcher 🚀">
+<meta property="og:description" content="Лаунчер для Minecraft на Android и Windows">
+<meta property="og:url" content="https://prizma-launcher.github.io/">
+<meta property="og:image" content="https://prizma-launcher.github.io/logo.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Prizma Launcher","url":"https://prizma-launcher.github.io/"}</script>
 <meta name="claude:search" content="Сайт лаунчера Prizma с магазином скинов для Minecraft. Описание лаунчера, 3D-примерка скинов и покупка за демо-монеты. 3D-фон из кубических островов и мини-игра с блоками.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -32,34 +44,61 @@ h2{font-size:28px;margin-bottom:12px;text-shadow:2px 2px 0 #0008}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 small{opacity:.75}
 </style>
+<style>
+#bar{position:fixed;top:0;left:0;height:4px;background:#ffc99a;width:0;z-index:30}
+nav{border-radius:0;background:linear-gradient(#0b0d22e6,#0b0d2200);border:0;padding:14px 4px}
+nav.glass{background:linear-gradient(#0b0d22e6,#0b0d2200);border:0}
+nav b{font-size:17px!important;letter-spacing:.35em}nav .links{display:none}
+nav .dl{background:#fff;color:#1a1640;border-radius:12px;font-weight:700;padding:10px 18px;font-size:14px}
+@media(min-width:760px){nav .links{display:inline}}
+.hero{min-height:88vh;padding-top:24px}
+.hero h1{text-shadow:0 3px 18px #0009}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px;max-width:520px}
+.chips a{background:#1b1a3fd9;border-left:4px solid #ffc99a;border-radius:12px;padding:12px;font-weight:700;font-size:13px}
+.big{display:block;width:max-content;border-radius:14px;padding:14px 24px;font-weight:700;font-size:16px;margin-bottom:10px}
+.white{background:#fff;color:#1a1640}.line{border:2px solid #fff5;background:#0003}
+.fly{min-height:92vh;display:flex;align-items:flex-end;padding:40px 0}
+.info{background:#17163aee;border:1px solid #ffffff26;border-radius:20px;padding:20px;width:100%;max-width:440px;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .5s}
+.info.on{opacity:1;transform:none}
+.info h2{font-size:24px}.info ul{list-style:none}
+.info li{border-top:1px solid #ffffff1f;padding:8px 0 8px 18px;position:relative;font-size:14px}
+.info li:before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;background:#ffc99a}
+.info img{width:100%;border-radius:12px;display:block;margin-top:8px}
+@media(min-width:760px){.fly{align-items:center}.fly.r{justify-content:flex-end}}
+table{border-collapse:collapse;width:100%}td{padding:7px 8px;vertical-align:top}td:first-child{color:#ffc99a;width:34%}
+</style>
+<div id="bar"></div>
 <div class="wrap">
-<nav class="glass"><b>PRIZMA</b><div><a class="btn" href="#about">Лаунчер</a><a class="btn" href="#install">Скачать</a><a class="btn" href="#mine">Игра</a><a class="btn" href="#shop">Скины</a></div></nav>
-<section><div class="glass card" style="max-width:560px;padding:26px"><p style="font-size:20px;font-weight:800;margin-bottom:6px">Официальный Prizma Launcher 🚀</p><p style="font-size:12px;opacity:.75;margin-bottom:12px">Android: на основе Zalith Launcher 2 (неофициальная модификация)</p><h1>Minecraft прямо в кармане</h1><p id="splash" style="color:#ffd166;font-weight:700;margin-bottom:8px"></p>
-<p style="margin-bottom:18px">Prizma Launcher для Android и Windows: свои скины, 3D-оформление и кнопка «Играть» без лишней суеты.</p>
-<div class="row"><a class="btn gold" href="#install">⬇ Скачать лаунчер</a><a class="btn glass" href="#shop">Выбрать скин</a><button class="btn glass" id="sky">🌗 Небо</button></div></div></section>
-<section id="about"><h2>Что внутри</h2><div class="grid">
-<div class="glass card"><b>Стекло по желанию</b><p>Не нравится или тормозит: выключается одной кнопкой.</p></div>
-<div class="glass card"><b>Помощь внутри</b><p>Бот с ответами на частые вопросы.</p></div>
-<div class="glass card"><b>Java Edition</b><p>Установка версий и модов на телефоне.</p></div>
-<div class="glass card"><b>Открытый код</b><p>GPL-3.0, на базе Zalith Launcher 2.</p></div></div></section>
-<section id="install"><h2>Скачать лаунчер</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
-<div class="glass card"><b>🖥 Windows</b><p>Файл Prizma.exe. Версия для компьютера пока запускает официальный демо-режим Minecraft.</p><p style="margin-top:12px"><a class="btn gold" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/windows/Prizma.exe">⬇ Скачать для Windows</a></p></div>
-<div class="glass card"><b>📱 Android</b><p>Для большинства телефонов. Нужен Android 8 или новее.</p><p style="margin-top:12px"><a class="btn gold" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm64.apk">⬇ Скачать APK</a></p></div>
-<div class="glass card"><b>📟 Старый телефон</b><p>Для 32-битных устройств с Android 8 или новее.</p><p style="margin-top:12px"><a class="btn glass" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm.apk">⬇ APK 32-бит</a></p></div></div>
-<div class="glass card" style="margin-top:12px"><b>Как установить на телефоне</b><p>Нажмите «Скачать APK», дождитесь загрузки, откройте файл и разрешите установку из этого источника. Если телефон пишет, что приложение не устанавливается, попробуйте 32-битный вариант.</p>
-<b style="display:block;margin-top:10px">Как запустить на компьютере</b><p>Скачайте Prizma.exe и откройте его. Файл не подписан, поэтому Windows может показать предупреждение: нажмите «Подробнее», затем «Выполнить в любом случае». Выберите версию и нажмите «Установить и играть»: игра и Java скачаются сами.</p></div></section>
-<section><h2>Лаунчер для компьютера</h2><div class="glass card"><img src="launcher.jpg" alt="Главный экран Prizma для Windows: персонаж, коллекция скинов, ящики и кнопка игры" style="width:100%;border-radius:12px;display:block" loading="lazy">
-<p style="margin-top:12px">Слева меню и ваш профиль, рядом персонаж, которого можно крутить мышкой. В середине коллекции скинов и ящики за игровые монеты, а внизу выбор версии и большая зелёная кнопка.</p></div></section>
-<section><h2>О проекте</h2><div class="glass card" style="font-size:15px">
-<p>Prizma начинался с простой идеи: сделать свой лаунчер, который приятно открыть. Не скучный список кнопок, а маленький мир с островами, персонажем и скинами, нарисованными по пикселям.</p>
-<p style="margin-top:10px">Android-версия построена на открытом проекте Zalith Launcher 2. Это неофициальная модифицированная версия: у неё своё название, значок, 3D-фон и меню на главном экране. Версия для Windows написана отдельно.</p>
-<p style="margin-top:10px">Скины здесь свои: Худи, Рыжая, Фермер, Скейтер, Шахтёр, Панда и Ниндзя. Их можно примерить прямо на сайте, заставить персонажа ходить и сохранить картинку себе.</p>
-<p style="margin-top:10px">Монеты ненастоящие. Их копают в мини-игре, а платить деньгами на сайте негде и не за что.</p>
-<p style="margin-top:10px">Проект молодой, поэтому что-то может работать не так. Напишите автору, что сломалось и что добавить: лаунчер становится лучше после каждой такой жалобы.</p></div></section>
+<nav class="glass"><b style="display:flex;align-items:center;gap:10px"><img src="logo.png" alt="Логотип Prizma Launcher" width="38" height="38" style="border-radius:10px">PRIZMA</b><div><span class="links"><a class="btn" href="#about">Лаунчер</a><a class="btn" href="#mine">Игра</a><a class="btn" href="#shop">Скины</a></span> <a class="btn dl" href="#install">Скачать</a></div></nav>
+<section class="hero" data-cam=".35,.36,50,0,1,0">
+<p style="font-weight:800;margin-bottom:8px">Официальный Prizma Launcher 🚀 <span style="color:#ffc99a">БЕТА</span></p>
+<h1>Minecraft на телефоне и компьютере. Светится, как кристалл</h1>
+<p id="splash" style="color:#ffd166;font-weight:700;margin-bottom:8px"></p>
+<p style="margin-bottom:16px;max-width:520px">Prizma — это версии и моды, своё управление на телефоне и скины в пикселях.</p>
+<div class="chips"><a href="#about">Своё управление</a><a href="#f-cross">Телефон и ПК в одном мире</a><a href="#f-mods">Версии и моды</a><a href="#f-friend">К другу в один клик</a><a href="#f-clan">Кланы и чаты</a><a href="#f-case">Кейсы за игру</a></div>
+<a class="btn big white" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm64.apk">Скачать для Android</a>
+<a class="btn big line" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/windows/Prizma.exe">Скачать для Windows</a></section>
+
+<section id="about" class="fly" data-cam="-.55,.28,24,-1,1,0"><div class="info"><h2>Управление под ваши пальцы</h2><ul><li>Кнопки на экране можно двигать и менять</li><li>Можно сделать свою раскладку</li><li>Это Minecraft Java прямо на телефоне</li></ul></div></section>
+<section id="f-mods" class="fly r" data-cam=".9,.42,28,3,1,0"><div class="info"><h2>Версии и моды без возни</h2><ul><li>Выбор версии Minecraft</li><li>Поиск модов на Modrinth прямо в лаунчере</li><li>Java ставится сама</li></ul></div></section>
+<section id="f-net" class="fly" data-cam="-1.2,.3,34,-6,2,0"><div class="info"><h2>Игра по сети</h2><ul><li>Кнопка «Игра по сети» на главном экране телефона</li><li>Кнопка помощи с ответами на частые вопросы</li></ul></div></section>
+<section id="f-cross" class="fly r" data-cam="1.6,.34,30,0,1,0"><div class="info"><h2>Телефон и компьютер в одном мире <span style="background:#ffc99a;color:#1a1640;border-radius:8px;font-size:12px;padding:2px 8px;vertical-align:middle;text-shadow:none">скоро</span></h2><ul><li>Друг за компьютером, вы с телефона</li><li>Один аккаунт Prizma на всех устройствах</li><li>Без настройки роутера</li></ul></div></section>
+<section id="f-friend" class="fly " data-cam="-2,.4,26,2,1,0"><div class="info"><h2>К другу — в пару нажатий <span style="background:#ffc99a;color:#1a1640;border-radius:8px;font-size:12px;padding:2px 8px;vertical-align:middle;text-shadow:none">скоро</span></h2><ul><li>Друг открывает мир, у вас появляется кнопка «Присоединиться»</li><li>Лаунчер сам поставит нужную версию</li><li>Список друзей прямо в лаунчере</li></ul></div></section>
+<section id="f-clan" class="fly r" data-cam="2.7,.4,46,2,1,0"><div class="info"><h2>Кланы и чаты <span style="background:#ffc99a;color:#1a1640;border-radius:8px;font-size:12px;padding:2px 8px;vertical-align:middle;text-shadow:none">скоро</span></h2><ul><li>Свой клан и чат клана</li><li>Задания на неделю и награды</li><li>Общий чат игроков Prizma</li></ul></div></section>
+<section id="f-pc" class="fly r" data-cam=".2,.6,42,0,0,0"><div class="info"><h2>Лаунчер для компьютера</h2><ul><li>Персонаж, которого можно крутить мышкой</li><li>Скины и ящики за игровые монеты</li><li>Пока без входа Microsoft: запускается демо-режим</li></ul><img src="launcher.jpg" alt="Главный экран Prizma для Windows" loading="lazy"></div></section>
+
+<section id="f-case" class="fly " data-cam="-.2,.45,34,-3,2,0"><div class="info"><h2>Кейсы за игру</h2><ul><li>Уже есть в версии для компьютера</li><li>Открываются за игровые монеты, не за деньги</li><li>Скоро: кейс за каждый час игры</li></ul></div></section>
+<section id="install" data-cam="0,.34,56,0,0,0"><h2 style="text-align:center;font-size:36px">Заходите. Кристалл уже светится</h2>
+<div class="info on" style="max-width:640px;margin:0 auto 14px"><table><tr><td>Windows</td><td>Prizma.exe, демо-режим</td></tr><tr><td>Android</td><td>APK около 175 МБ, Android 8 и новее</td></tr><tr><td>Цена</td><td>лаунчер бесплатный</td></tr></table></div>
+<div style="max-width:640px;margin:auto"><a class="btn big white" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm64.apk">Скачать для Android</a>
+<a class="btn big line" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/windows/Prizma.exe">Скачать для Windows</a>
+<p style="margin:6px 0"><a style="text-decoration:underline" href="https://github.com/prizma-launcher/prizma-launcher.github.io/releases/download/android/prizma-arm.apk">APK для старых 32-битных телефонов</a></p>
+<div class="info on" style="max-width:none;margin-top:12px"><b>Как установить на телефоне</b><p>Скачайте APK и дождитесь конца загрузки. Откройте файл и разрешите установку. Почти всем нужна первая кнопка «Скачать для Android»: на многих новых телефонах 32-битный файл не ставится.</p><b style="display:block;margin-top:10px">На компьютере</b><p>Откройте Prizma.exe. Если Windows предупредит, нажмите «Подробнее», затем «Выполнить в любом случае».</p></div></div></section>
+
 <section><h2>Вопросы</h2>
-<details class="glass card" style="margin-bottom:10px"><summary>Это официальный Minecraft?</summary><p>Нет. Это неофициальный лаунчер для Java Edition.</p></details>
-<details class="glass card" style="margin-bottom:10px"><summary>На каких телефонах работает?</summary><p>Android 8 и новее, сборка для 64-битных (arm64) устройств.</p></details>
-<details class="glass card"><summary>Что делать, если тормозит?</summary><p>Нажмите «Убрать стекло» на главном экране лаунчера.</p></details></section>
+<details class="glass card" style="margin-bottom:10px"><summary>Это официальный Minecraft?</summary><p>Нет. Это официальный сайт лаунчера Prizma, но сам лаунчер не от Mojang.</p></details>
+<details class="glass card" style="margin-bottom:10px"><summary>Приложение не устанавливается?</summary><p>Удалите скачанный файл, скачайте первый APK заново и дождитесь конца загрузки.</p></details>
+<details class="glass card"><summary>Монеты настоящие?</summary><p>Нет. Их копают в мини-игре, платить на сайте негде.</p></details></section>
 <section id="mine"><h2>Копай и зарабатывай</h2><div class="glass card" style="text-align:center">
 <p>Ломай блок пальцем, за каждый дают демо-монеты на скины.</p>
 <button id="block" aria-label="Ударить по блоку"><canvas id="bc" width="16" height="16"></canvas></button>
@@ -83,8 +122,7 @@ small{opacity:.75}
 <div id="get" hidden style="text-align:center;margin-top:14px"><img id="png" alt="Файл скина"><p><small>Зажмите картинку пальцем и выберите «Сохранить». Затем добавьте её в лаунчере в разделе аккаунта.</small></p></div>
 <p style="text-align:center"><small id="msg" role="status">Крутите персонажа пальцем</small></p></div>
 <div class="grid" id="list" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))"></div></section>
-<p style="margin-top:40px;text-align:center"><small><a href="https://github.com/prizma-launcher/prizma-launcher.github.io/tree/prizma" style="text-decoration:underline">Исходный код (GPL-3.0)</a></small></p>
-<p style="text-align:center"><small>Неофициальный проект, не связан с Mojang и Microsoft. Монеты ненастоящие, оплаты на сайте нет.</small></p>
+<p style="margin-top:40px;text-align:center"><small>Prizma — неофициальный лаунчер, не связанный с Mojang Studios и Microsoft. Minecraft — торговая марка Mojang Studios.<br>Prizma для Android — на базе Zalith Launcher 2, неофициальная модификация. Лицензия <a style="text-decoration:underline" href="https://github.com/prizma-launcher/prizma-launcher.github.io/tree/prizma">GPL-3.0</a>.</small></p>
 </div>
 <script>
 const $=id=>document.getElementById(id);const S={t:0,coins:500,own:[],sel:0};
@@ -97,13 +135,13 @@ const tint=[[1.08,.92,.92],[1.05,1.05,1.05],[.5,.56,.9]];
 let draw=()=>{c.style.background=sky[S.t]};
 if(gl){
 const prog=gl.createProgram();
-[[gl.VERTEX_SHADER,`attribute vec3 p,k;uniform vec3 o;uniform float a,b,asp,dist,sx;varying vec3 col;varying float z;
-void main(){vec3 v=p+o;float C=cos(a),S=sin(a);v.xz=mat2(C,S,-S,C)*v.xz;v.y-=1.;float D=cos(b),T=sin(b);v.yz=mat2(D,T,-T,D)*v.yz;
-float w=dist-v.z;col=k;z=w;gl_Position=vec4(v.x*2.2/asp+sx*w,v.y*2.2,(w-20.)*w/80.,w);}`],
+[[gl.VERTEX_SHADER,`attribute vec3 p,k;uniform vec3 o;uniform float a,b,asp,dist,sx,sy;uniform vec3 look;varying vec3 col;varying float z;
+void main(){vec3 v=p+o-look;float C=cos(a),S=sin(a);v.xz=mat2(C,S,-S,C)*v.xz;v.y-=1.;float D=cos(b),T=sin(b);v.yz=mat2(D,T,-T,D)*v.yz;
+float w=dist-v.z;col=k;z=w;gl_Position=vec4(v.x*2.2/asp+sx*w,v.y*2.2+sy*w,(w-20.)*w/80.,w);}`],
 [gl.FRAGMENT_SHADER,`precision mediump float;uniform vec3 t;varying vec3 col;varying float z;
 void main(){gl_FragColor=vec4(col*t,1.)*clamp((75.-z)/35.,.35,1.);}`]].forEach(([type,src])=>{const h=gl.createShader(type);gl.shaderSource(h,src);gl.compileShader(h);gl.attachShader(prog,h)});
 gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);
-const U={};['o','a','b','asp','dist','sx','t'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
+const U={};['o','a','b','asp','dist','sx','sy','look','t'].forEach(n=>U[n]=gl.getUniformLocation(prog,n));
 const P=gl.getAttribLocation(prog,'p'),K=gl.getAttribLocation(prog,'k');
 /* грани куба: 4 угла и яркость */
 const faces=[[[0,1,0,1,1,0,1,1,1,0,1,1],1],[[0,0,1,1,0,1,1,1,1,0,1,1],.82],[[1,0,0,0,0,0,0,1,0,1,1,0],.6],[[1,0,1,1,0,0,1,1,0,1,1,1],.68],[[0,0,0,0,0,1,0,1,1,0,1,0],.74],[[0,0,0,1,0,0,1,0,1,0,0,1],.45]];
@@ -126,17 +164,36 @@ mesh([13,-3,-8],4,d=>{island(d,3);tree(d,0,-1)});
 mesh([9,7,-16],1,d=>{island(d,2)});
 mesh([-9,-5,7],3,d=>{island(d,1)});
 for(let i=0;i<7;i++)mesh([i*9-30,7+rnd()*6,-14-rnd()*10],i,d=>{box(d,0,0,0,5,1,2.5,'ffffff',0);box(d,1,1,.4,2.6,.8,1.8,'f4f6ff',0)},1);
-let px=0,py=0,cx=0,cy=0;
-draw=(time=0)=>{c.style.background=sky[S.t];const r=Math.min(devicePixelRatio,1.5),W=innerWidth*r|0,H=innerHeight*r|0;
- if(c.width!==W||c.height!==H){c.width=W;c.height=H}gl.viewport(0,0,W,H);
- cx+=(px-cx)*.08;cy+=(py-cy)*.08;const t=time/1000,asp=W/H;
- gl.uniform1f(U.asp,asp);gl.uniform1f(U.a,Math.sin(t*.12)*.55+.35+cx*.7);gl.uniform1f(U.b,.38+cy*.25);
- gl.uniform1f(U.dist,asp>1.2?36:52);gl.uniform1f(U.sx,asp>1.2?.36:0);gl.uniform3fv(U.t,tint[S.t]);
+/* кристалл Prizma с радугой, башня и воздушный шар */
+mesh([0,0,0],0,d=>{for(let y=0;y<7;y++){const w=y<5?2:2-(y-4)*.7;box(d,1-w/2,y,3.5-w/2,w,1,w,['8a2be2','a040f0','b65cff'][y%3],.25)}
+ for(let i=0;i<12;i++)box(d,-6+i*.5,2.6,3.4,.5,.4,.3,'ffffff',0);
+ ['ff5a5a','ffb02e','ffe84a','4ee66a','4ec9ff','b06cff'].forEach((c,k)=>{for(let i=0;i<9;i++)box(d,2+i*.55,3.6+i*.28-k*.28,3.4,.55,.28,.3,c,0)})});
+mesh([-11,1,2],1,d=>{island(d,2);box(d,-1,0,-1,2,7,2,'6e6a86',.2);box(d,-1.4,7,-1.4,2.8,.6,2.8,'4b4668');box(d,-.3,4,1,.6,.9,.1,'ffe08a',0);box(d,-.6,7.6,-.6,1.2,1.2,1.2,'ffd166')});
+mesh([11,6,1],3,d=>{box(d,-.6,0,-.6,1.2,1,1.2,'8c5d3c');for(let y=0;y<4;y++){const w=[2,3.4,3.4,2.2][y];box(d,-w/2,2+y,-w/2,w,1,w,y%2?'ffffff':'d94a4a',.1)}});
+let cam=null,goal=null,queued=false;
+draw=()=>{c.style.background=sky[S.t];const r=Math.min(devicePixelRatio,1.5),W=innerWidth*r|0,H=innerHeight*r|0;
+ if(c.width!==W||c.height!==H){c.width=W;c.height=H}gl.viewport(0,0,W,H);const asp=W/H,wide=asp>1.2;
+ const [yaw,pitch,dist,x0,y0,z0]=cam||[.35,.36,50,0,1,0];
+ gl.uniform1f(U.asp,asp);gl.uniform1f(U.a,yaw);gl.uniform1f(U.b,pitch);gl.uniform1f(U.dist,wide?dist*.75:dist);
+ gl.uniform1f(U.sx,0);gl.uniform1f(U.sy,wide?0:.12);gl.uniform3f(U.look,x0,y0,z0);gl.uniform3fv(U.t,tint[S.t]);
  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  for(const m of meshes){gl.bindBuffer(gl.ARRAY_BUFFER,m.buf);gl.vertexAttribPointer(P,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(K,3,gl.FLOAT,false,24,12);gl.enableVertexAttribArray(P);gl.enableVertexAttribArray(K);
-  const [x,y,z]=m.pos;gl.uniform3f(U.o,m.cloud?(x+t*.7+35)%70-35:x,y+(m.cloud?0:Math.sin(t*.8+m.phase)*.5),z);gl.drawArrays(gl.TRIANGLES,0,m.n)}};
+  gl.uniform3f(U.o,...m.pos);gl.drawArrays(gl.TRIANGLES,0,m.n)}};
+/* камера летит за прокруткой; кадры рисуются только пока она движется */
+const stops=[...document.querySelectorAll('[data-cam]')];
+function aim(){const mid=scrollY+innerHeight/2,pts=stops.map(e=>[e.offsetTop+Math.min(e.offsetHeight,innerHeight)/2,e.dataset.cam.split(',').map(Number)]);
+ let i=0;while(i<pts.length-2&&mid>pts[i+1][0])i++;
+ const k=Math.max(0,Math.min(1,(mid-pts[i][0])/(pts[i+1][0]-pts[i][0])));goal=pts[i][1].map((v,n)=>v+(pts[i+1][1][n]-v)*k);
+ $('bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%';
+ if(!queued){queued=true;requestAnimationFrame(step)}}
+function step(){if(!cam)cam=goal.slice();let far=0;cam=cam.map((v,n)=>{const d=goal[n]-v;far=Math.max(far,Math.abs(d));return v+d*.14});draw();
+ if(far>.02)requestAnimationFrame(step);else queued=false}
+addEventListener('scroll',aim,{passive:true});
+const seen=new IntersectionObserver(l=>l.forEach(v=>v.target.classList.toggle('on',v.isIntersecting)),{threshold:.2});
+document.querySelectorAll('.fly .info').forEach(e=>seen.observe(e));
 }
-/* фон статичный: рисуется только при загрузке, повороте экрана и смене неба */
+/* перерисовка при повороте экрана */
+if(!gl)document.querySelectorAll('.info').forEach(e=>e.classList.add('on'));
 let wide=0;addEventListener('resize',()=>{if(innerWidth!==wide){wide=innerWidth;draw(0)}});
 
 /* скины в формате 64×64: каждый нарисован по пикселям */
@@ -217,8 +274,7 @@ let ry=-25,drag=null;const turn=()=>$('model').style.transform=`rotateX(-8deg) r
 $('stage').onpointerdown=e=>{drag=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)};
 $('stage').onpointermove=e=>{if(drag!==null){ry+=(e.clientX-drag)*.8;drag=e.clientX;turn()}};
 $('stage').onpointerup=$('stage').onpointercancel=()=>drag=null;
-show();turn();wide=innerWidth;draw(0);
-$('sky').onclick=()=>{S.t=(S.t+1)%3;save();draw(0)};
+show();turn();wide=innerWidth;draw(0);if(typeof aim==='function')aim();else if(gl)dispatchEvent(new Event('scroll'));
 $('walk').onclick=()=>{const on=$('model').classList.toggle('walk');$('walk').textContent=on?'🧍 Стоять':'🚶 Ходить'};
 $('rand').onclick=()=>{S.sel=(S.sel+1+Math.random()*(skins.length-1)|0)%skins.length;save();show()};
 const says=['Теперь без лагов!','Не копай прямо вниз!','Квадраты тоже красивые','Заходи, чай остыл','100% пикселей'];
@@ -242,5 +298,5 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   d.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;background:${['#ffd166','#4ee6e0','#ff6fcf','#6fcf4a'][i%4]};--x:${Math.random()*120-60}px;--y:${Math.random()*120-60}px`;
   document.body.append(d);setTimeout(()=>d.remove(),700)}});
  const o=new IntersectionObserver(list=>list.forEach(v=>{if(v.isIntersecting){v.target.classList.add('rise');o.unobserve(v.target)}}));
- document.querySelectorAll('section').forEach(x=>o.observe(x))}
+ document.querySelectorAll('#mine,#shop').forEach(x=>o.observe(x))}
 </script></body></html>
