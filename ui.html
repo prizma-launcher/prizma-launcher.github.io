@@ -73,6 +73,30 @@ nav button.sel{background:linear-gradient(90deg,var(--acc),#c2356b55);font-weigh
 #play{transition:filter .15s,transform .1s}#play:not(:disabled):hover{box-shadow:0 4px 0 #157a47,0 0 26px #21b56899}#play:active{transform:translateY(3px)}
 main{background:radial-gradient(900px 420px at 70% -10%,#7b5cff26,transparent)}
 ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#ffffff26;border-radius:8px}
+
+/* новый вид: меню сверху, пиксельный пейзаж, жёлтая кнопка */
+#app{grid-template-columns:none;grid-template-rows:auto minmax(0,1fr)}
+aside{flex-direction:row;align-items:center;gap:10px;padding:8px 16px;border:0;border-bottom:1px solid #ffffff14;background:#12122a;overflow:hidden}
+.brand b{font-size:15px;letter-spacing:.3em;white-space:nowrap}.brand small,.brand .beta,.legal,.themes,#daily{display:none}
+nav{display:flex;flex:1;gap:2px;justify-content:center}nav button{width:auto;white-space:nowrap;padding:7px 9px}nav svg{display:none}
+nav button.sel{background:none;box-shadow:inset 0 -3px #ffd166;border-radius:0}
+.coins{gap:8px;white-space:nowrap}#account{background:var(--btn);min-height:34px;max-width:210px}
+main{background:#1b1a3f;padding:0;gap:0}.page{padding:18px 22px}
+#home{display:none;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:470px 230px 230px 180px;overflow:auto;background:#1b1a3f var(--land) top center/100% 500px no-repeat}
+#home.on{display:grid}
+#lead{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;min-width:0;text-shadow:0 2px 12px #000a}
+.tags{display:flex;gap:8px}.tags span{background:#0007;border-radius:8px;padding:4px 10px;font-weight:700;font-size:12px}.tags span:first-child{background:#ffd166;color:#2a1c00;text-shadow:none}
+#lead h1{font-size:58px;line-height:1}#lead p{font-size:15px;max-width:460px}
+#launch{display:flex;gap:12px;align-items:center;text-shadow:none}
+#play.green{background:#ffd166;color:#2a1c00;box-shadow:0 4px 0 #b8891f;border-radius:14px}#play:not(:disabled):hover{box-shadow:0 4px 0 #b8891f,0 0 26px #ffd16699}
+#worlds{display:flex;gap:10px}.world{width:128px;height:78px;padding:8px;display:flex;align-items:flex-end;font-weight:700;border:2px solid #0000;text-shadow:0 1px 4px #000}
+.world.sel{border-color:#ffd166}
+#friends{background:#17163aee;align-self:end;text-shadow:none}
+#hero{grid-row:auto;grid-column:2;background:#17163a}#hero #stage{height:auto}
+#banner{grid-column:1;grid-row:2}#topsrv{grid-column:2;grid-row:4}#cases{grid-column:1;grid-row:3}
+#hero{grid-row:2/4}#friends{grid-column:2;grid-row:1}
+footer{padding:7px 16px;background:#12122a;justify-content:flex-start}#state{display:flex;align-items:center;gap:14px;width:100%}#bar{width:220px;margin:0}#folder{margin-left:0}
+#app main{grid-row:2}
 </style></head><body>
 <div id="app">
 <aside>
@@ -85,6 +109,9 @@ main{background:radial-gradient(900px 420px at 70% -10%,#7b5cff26,transparent)}
 <small class="legal">Не связан с Mojang и Microsoft</small></aside>
 <main>
 <div id="home" class="page on">
+<div id="lead"><div class="tags"><span id="vtag">Java Edition</span><span>Prizma</span><span>БЕТА</span></div><h1>Моё приключение</h1><p>Выбери версию и заходи. Кристалл уже светится.</p><div id="launch"><div id="vrow" class="card" style="padding:7px 12px"><span id="vcube"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 8.5l8 4.5v9l-8-4.5z" opacity=".75"/><path d="M21 8.5L13 13v9l8-4.5z" opacity=".55"/></svg></span><div id="vbox"><small>Версия игры</small><select id="version" disabled><option>Загрузка…</option></select></div></div>
+<button id="play" class="green" disabled>▶ Играть</button></div><div id="worlds"></div></div>
+<div id="friends" class="card"><b style="font-size:17px">Друзья</b> <span class="beta">скоро</span><p style="opacity:.75;margin-top:6px">Здесь появятся друзья, кланы и чаты. Пока их нет.</p></div>
 <div id="hero" class="card"><div class="top"><div><b id="nick">Игрок</b><small id="sname"></small></div><span class="pill">🪙 <span class="n"></span></span></div>
 <div id="stage"><div id="model"></div></div>
 <div class="two"><button id="wardrobe" data-page="own">Гардероб</button><button data-page="shop">Каталог скинов</button><button id="upload">Загрузить скин</button><button id="remove">Убрать свой</button></div>
@@ -98,9 +125,8 @@ main{background:radial-gradient(900px 420px at 70% -10%,#7b5cff26,transparent)}
 <div id="servers" class="page col"><div class="card"><b>Добавить сервер</b><p style="margin:8px 0"><input id="srvname" placeholder="Название"> <input id="srvaddr" placeholder="Адрес"> <button id="add" class="green">Добавить</button></p><small>В демо-режиме играть по сети нельзя, адрес можно сохранить на потом.</small></div><div id="allsrv" class="card"></div></div>
 <div id="mine" class="page col"><b>Ломай блоки, получай монеты</b><button id="block" aria-label="Ударить по блоку"><canvas id="bc" width="16" height="16"></canvas></button><div id="bname"></div><small id="bmsg">Монеты нужны для ящиков и скинов</small></div>
 <div id="craft" class="page col"></div>
-<footer><div id="state"><div id="text">Демо-режим Minecraft</div><div id="bar"><div id="fill"></div></div><button id="folder">📁 Папка игры</button></div>
-<div id="vrow" class="card" style="padding:7px 12px"><span id="vcube"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l9 5-9 5-9-5z"/><path d="M3 8.5l8 4.5v9l-8-4.5z" opacity=".75"/><path d="M21 8.5L13 13v9l8-4.5z" opacity=".55"/></svg></span><div id="vbox"><small>Версия игры</small><select id="version" disabled><option>Загрузка…</option></select></div></div>
-<button id="play" class="green" disabled>▶ Играть</button></footer>
+<footer><div id="state"><div id="text">Демо-режим Minecraft</div><div id="bar"><div id="fill"></div></div><small style="margin-left:auto;font-size:11px">Не связан с Mojang и Microsoft</small><button id="folder">📁 Папка игры</button></div>
+</footer>
 </main></div>
 <script>
 const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
@@ -255,9 +281,23 @@ if(S.sel!==CUSTOM)pick(S.sel);turn();
 let wasBusy=false,installed=[];
 function label(){$('play').textContent=installed.includes($('version').value)?'▶ Играть':'⤓ Установить и играть'}
 const refresh=async()=>{installed=await pywebview.api.installed();label()};
-$('version').onchange=label;
+function worlds(){const el=$('worlds');el.textContent='';[...$('version').options].slice(0,4).forEach((o,n)=>{const b=document.createElement('button');b.className='world'+(o.value===$('version').value?' sel':'');b.textContent=o.value;b.style.background=land(n,256,156)+' center/cover';b.onclick=()=>{$('version').value=o.value;$('version').onchange()};el.append(b)})}
+$('version').onchange=()=>{label();worlds()};
+/* пиксельный пейзаж рисуется кодом */
+function land(k,W=960,H=384){const c=document.createElement('canvas');c.width=W/4;c.height=H/4;const g=c.getContext('2d'),w=c.width,h=c.height;
+ const [a,b]=[['#181c52','#c46a8a'],['#2f6fd6','#bfe4ff'],['#070a22','#3a4690'],['#3a1630','#d9764a']][k%4],sk=g.createLinearGradient(0,0,0,h);sk.addColorStop(0,a);sk.addColorStop(1,b);g.fillStyle=sk;g.fillRect(0,0,w,h);
+ const R=(x,y,a,b,f)=>{g.fillStyle=f;g.fillRect(x|0,y|0,a|0,b|0)};let seed=11+k;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let i=0;i<w/5;i++)R(rnd()*w,rnd()*h*.5,1,1,'#fff9');
+ const y=h*.78;for(let x=0;x<w;x+=4){R(x,y+Math.sin(x/23)*3,4,h,'#4f9a45');R(x,y+Math.sin(x/23)*3+4,4,h,'#6e452b')}
+ const u=h/96,tree=x=>{R(x+5*u,y-16*u,4*u,18*u,'#4a3020');R(x,y-28*u,14*u,14*u,'#2f7a44');R(x+3*u,y-34*u,8*u,7*u,'#3a9452')};
+ tree(w*.06);tree(w*.42);tree(w*.9);
+ const hx=w*.56;R(hx,y-20*u,30*u,22*u,'#b98a5c');for(let i=0;i<4;i++)R(hx-4*u+i*5*u,y-(24+i*4)*u,(38-i*10)*u,4*u,'#a83c36');R(hx+5*u,y-14*u,7*u,7*u,'#ffe08a');R(hx+18*u,y-12*u,7*u,14*u,'#3a2420');
+ const cx=w*.76;[[4,6],[8,6],[12,22],[8,6],[4,4]].reduce((t,[W2,H2],i)=>{R(cx-W2*u/2,t,W2*u,H2*u,['#c98bff','#a64dff','#8a2be2','#7020c0','#5a18a0'][i]);return t+H2*u},y-44*u);
+ ['#ff5a5a','#ffb02e','#ffe84a','#4ee66a','#4ec9ff','#b06cff'].forEach((col,i)=>{for(let n=0;n<8;n++)R(cx+(7+n*4)*u,y-(34+n*2-i*2)*u,4*u,2*u,col)});
+ R(w*.2,h*.14,14*u,14*u,'#fdf0cf');return `url(${c.toDataURL()})`}
+document.documentElement.style.setProperty('--land',land(0,1600,520));
 async function start(){
- try{const v=await pywebview.api.versions();$('version').textContent='';v.forEach(x=>$('version').add(new Option('Версия '+x,x)));$('version').disabled=false;$('play').disabled=false;await refresh();setInterval(async()=>{acc=await pywebview.api.account();showAccount()},500)}
+ try{const v=await pywebview.api.versions();$('version').textContent='';v.forEach(x=>$('version').add(new Option('Версия '+x,x)));$('version').disabled=false;$('play').disabled=false;await refresh();worlds();setInterval(async()=>{acc=await pywebview.api.account();showAccount()},500)}
  catch(e){$('text').textContent='Нет связи. Проверьте интернет.'}
  setInterval(async()=>{const s=await pywebview.api.status();$('play').disabled=s.busy||$('version').disabled;
   if(s.busy||wasBusy){$('text').textContent=s.text;$('fill').style.width=(s.max?100*s.value/s.max:0)+'%'}if(wasBusy&&!s.busy)await refresh();wasBusy=s.busy},300)}
